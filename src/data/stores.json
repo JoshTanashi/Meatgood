@@ -1,0 +1,12 @@
+[
+  { "id": "ga-rankuwa", "name": "Ga-Rankuwa Cash N Carry", "short": "Ga-Rankuwa",
+    "street": "1 Main Street, Zone 15", "locality": "Ga-Rankuwa Industrial Township", "region": "North West", "postcode": "0208",
+    "phone": "012 700 0000", "tel": "+27127000000",
+    "inside": "Butchery, bakery, groceries, fruit and veg, liquor store, take away",
+    "maps": "Meat Good Ga-Rankuwa", "hours": [] },
+  { "id": "cosmo-city", "name": "Meat Good Xpress, Cosmo City", "short": "Cosmo City",
+    "street": "3 Benin Street, Cosmo City Ext 6", "locality": "Randburg", "region": "Gauteng", "postcode": "2188",
+    "phone": "010 1100 277", "tel": "+27101100277",
+    "inside": "Offering to confirm with the store",
+    "maps": "Meat Good Cosmo City", "hours": [] }
+]

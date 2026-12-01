@@ -1,0 +1,6 @@
+[
+  { "key": "kota", "label": "Kota essentials", "description": "Everything for a proper kota: polony, Russians, cheese and sauce." },
+  { "key": "braai", "label": "Braai pack", "description": "Wors, burger loaf, sauces and 5L juice for the weekend." },
+  { "key": "lunchbox", "label": "Lunchbox", "description": "Viennas, polony, ham, cheese slices and juice for school and work." },
+  { "key": "bulk", "label": "Bulk for take-aways", "description": "Big packs for take-aways, spazas and caterers: 5kg, 5L, 20L." }
+]

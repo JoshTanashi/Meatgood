@@ -1,0 +1,4 @@
+/* Self-hosted, latin only: no third-party font request on slow connections. */
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource/oswald/latin-600.css';
+@import '@fontsource/oswald/latin-700.css';

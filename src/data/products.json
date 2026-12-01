@@ -1,0 +1,471 @@
+[
+  {
+    "id": "smoked-russians",
+    "brand": "meat",
+    "name": "Smoked Russians",
+    "category": "Russians",
+    "sizes": [
+      "1kg",
+      "2.2kg",
+      "5kg"
+    ],
+    "icon": "i-russian",
+    "collections": [
+      "kota",
+      "bulk"
+    ],
+    "blurb": "The leader of our production line, and a must for every take-away.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "smoked-viennas",
+    "brand": "meat",
+    "name": "Smoked Viennas",
+    "category": "Viennas",
+    "sizes": [
+      "1kg",
+      "2.2kg",
+      "5kg"
+    ],
+    "icon": "i-vienna",
+    "collections": [
+      "lunchbox",
+      "bulk"
+    ],
+    "blurb": "Smoked to perfection.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "french-polony",
+    "brand": "meat",
+    "name": "French Polony",
+    "category": "Polony",
+    "sizes": [
+      "2kg",
+      "3kg"
+    ],
+    "icon": "i-polony",
+    "collections": [
+      "kota",
+      "bulk"
+    ],
+    "blurb": "Our own family recipe, made to stay whole through every slice.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "garlic-polony",
+    "brand": "meat",
+    "name": "Garlic Polony",
+    "category": "Polony",
+    "sizes": [
+      "500g",
+      "1kg"
+    ],
+    "icon": "i-polony",
+    "collections": [
+      "lunchbox"
+    ],
+    "blurb": "Polony with garlic.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "chicken-polony",
+    "brand": "meat",
+    "name": "Chicken Polony",
+    "category": "Polony",
+    "sizes": [
+      "1kg"
+    ],
+    "icon": "i-polony",
+    "collections": [
+      "lunchbox"
+    ],
+    "blurb": "Polony made with chicken.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "liver-polony",
+    "brand": "meat",
+    "name": "Liver Polony",
+    "category": "Polony",
+    "sizes": [
+      "500g"
+    ],
+    "icon": "i-polony",
+    "collections": [],
+    "blurb": "Liver polony.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "russian-polony",
+    "brand": "meat",
+    "name": "Russian Polony",
+    "category": "Polony",
+    "sizes": [
+      "Ask in store"
+    ],
+    "icon": "i-polony",
+    "collections": [],
+    "blurb": "Polony with a Russian flavour.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "mongola",
+    "brand": "meat",
+    "name": "Mongola",
+    "category": "Polony",
+    "sizes": [
+      "500g"
+    ],
+    "icon": "i-polony",
+    "collections": [],
+    "blurb": "Mongola.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "burger-loaf",
+    "brand": "meat",
+    "name": "Burger Loaf",
+    "category": "Burgers",
+    "sizes": [
+      "1kg",
+      "2kg"
+    ],
+    "icon": "i-loaf",
+    "collections": [
+      "braai",
+      "bulk"
+    ],
+    "blurb": "A burger in a loaf: slice your own beef patties.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "ham",
+    "brand": "meat",
+    "name": "Ham",
+    "category": "Cold meats",
+    "sizes": [
+      "1kg"
+    ],
+    "icon": "i-ham",
+    "collections": [
+      "lunchbox"
+    ],
+    "blurb": "Ham for sandwiches and platters.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "wors",
+    "brand": "meat",
+    "name": "Wors",
+    "category": "Sausages",
+    "sizes": [
+      "Ask in store"
+    ],
+    "icon": "i-wors",
+    "collections": [
+      "braai"
+    ],
+    "blurb": "Wors for the braai.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "cheddar-slices",
+    "brand": "cheese",
+    "name": "Processed Cheddar Slices",
+    "category": "Cheese",
+    "sizes": [
+      "24 slices",
+      "40 slices",
+      "60 slices"
+    ],
+    "icon": "i-cheese",
+    "collections": [
+      "kota",
+      "lunchbox",
+      "bulk"
+    ],
+    "blurb": "Processed cheddar slices for sandwiches, burgers and kotas.",
+    "price": null,
+    "image": {
+      "src": "cheddar-slices",
+      "w": [
+        480,
+        960
+      ],
+      "ratio": "960/1176",
+      "alt": "Mr Cheeze processed cheddar slices, 24 slice pack, next to a toasted sandwich"
+    }
+  },
+  {
+    "id": "cheddar-single",
+    "brand": "cheese",
+    "name": "Processed Cheddar Single Pack",
+    "category": "Cheese",
+    "sizes": [
+      "Single pack"
+    ],
+    "icon": "i-cheese",
+    "collections": [],
+    "blurb": "Processed cheddar in a single pack.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "cheese-spread",
+    "brand": "cheese",
+    "name": "Cheese Spread",
+    "category": "Cheese",
+    "sizes": [
+      "Ask in store"
+    ],
+    "icon": "i-cheese",
+    "collections": [
+      "lunchbox"
+    ],
+    "blurb": "Cheese spread for bread and crackers.",
+    "price": null,
+    "image": {
+      "src": "cheese-spread",
+      "w": [
+        480,
+        960
+      ],
+      "ratio": "960/987",
+      "alt": "Mr Cheeze cheddar cheese spread tub with crackers and bread"
+    }
+  },
+  {
+    "id": "juice-mango",
+    "brand": "juice",
+    "name": "Mango Juice",
+    "category": "Juice",
+    "sizes": [
+      "5L"
+    ],
+    "icon": "i-juice",
+    "collections": [
+      "braai",
+      "lunchbox"
+    ],
+    "blurb": "Juiceland Mango, 5L.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "juice-mango-orange",
+    "brand": "juice",
+    "name": "Mango Orange Juice",
+    "category": "Juice",
+    "sizes": [
+      "5L"
+    ],
+    "icon": "i-juice",
+    "collections": [
+      "braai"
+    ],
+    "blurb": "Juiceland Mango Orange, 5L.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "juice-guava",
+    "brand": "juice",
+    "name": "Guava Juice",
+    "category": "Juice",
+    "sizes": [
+      "5L"
+    ],
+    "icon": "i-juice",
+    "collections": [
+      "braai"
+    ],
+    "blurb": "Juiceland Guava, 5L.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "juice-tropical",
+    "brand": "juice",
+    "name": "Tropical Juice",
+    "category": "Juice",
+    "sizes": [
+      "5L"
+    ],
+    "icon": "i-juice",
+    "collections": [
+      "braai"
+    ],
+    "blurb": "Juiceland Tropical, 5L.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "dip-some-more",
+    "brand": "sauce",
+    "name": "Dip Some More",
+    "category": "Sauces",
+    "sizes": [
+      "700ml",
+      "2L",
+      "5L"
+    ],
+    "icon": "i-sauce",
+    "collections": [
+      "kota",
+      "bulk"
+    ],
+    "blurb": "The Master Sauce dip for chips, kotas and burgers.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "burger-sauce",
+    "brand": "sauce",
+    "name": "Burger Sauce",
+    "category": "Sauces",
+    "sizes": [
+      "Sizes vary across the range: 700ml to 20L"
+    ],
+    "icon": "i-sauce",
+    "collections": [
+      "braai"
+    ],
+    "blurb": "Master Sauce burger sauce.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "extra-hot-chilli",
+    "brand": "sauce",
+    "name": "Extra Hot Chilli",
+    "category": "Sauces",
+    "sizes": [
+      "Sizes vary across the range: 700ml to 20L"
+    ],
+    "icon": "i-sauce",
+    "collections": [],
+    "blurb": "For people who like it hot.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "mayo",
+    "brand": "sauce",
+    "name": "Mayo",
+    "category": "Sauces",
+    "sizes": [
+      "Sizes vary across the range: 700ml to 20L"
+    ],
+    "icon": "i-sauce",
+    "collections": [
+      "lunchbox"
+    ],
+    "blurb": "Master Sauce mayo.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "bbq-sauce",
+    "brand": "sauce",
+    "name": "BBQ Sauce",
+    "category": "Sauces",
+    "sizes": [
+      "Sizes vary across the range: 700ml to 20L"
+    ],
+    "icon": "i-sauce",
+    "collections": [
+      "braai"
+    ],
+    "blurb": "Master Sauce BBQ.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "pink-sauce",
+    "brand": "sauce",
+    "name": "Pink Sauce",
+    "category": "Sauces",
+    "sizes": [
+      "Sizes vary across the range: 700ml to 20L"
+    ],
+    "icon": "i-sauce",
+    "collections": [],
+    "blurb": "Master Sauce pink sauce.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "tomato-sauce",
+    "brand": "sauce",
+    "name": "Tomato Sauce",
+    "category": "Sauces",
+    "sizes": [
+      "Sizes vary across the range: 700ml to 20L"
+    ],
+    "icon": "i-sauce",
+    "collections": [
+      "kota"
+    ],
+    "blurb": "Master Sauce tomato sauce.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "sweet-chilli",
+    "brand": "sauce",
+    "name": "Sweet Chilli",
+    "category": "Sauces",
+    "sizes": [
+      "Sizes vary across the range: 700ml to 20L"
+    ],
+    "icon": "i-sauce",
+    "collections": [],
+    "blurb": "Master Sauce sweet chilli.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "white-vinegar",
+    "brand": "sauce",
+    "name": "White Vinegar",
+    "category": "Pantry",
+    "sizes": [
+      "Ask in store"
+    ],
+    "icon": "i-vinegar",
+    "collections": [
+      "bulk"
+    ],
+    "blurb": "White vinegar.",
+    "price": null,
+    "image": null
+  },
+  {
+    "id": "master-pan-oil",
+    "brand": "sauce",
+    "name": "Master Pan Oil",
+    "category": "Pantry",
+    "sizes": [
+      "20L"
+    ],
+    "icon": "i-oil",
+    "collections": [
+      "bulk"
+    ],
+    "blurb": "20L cooking oil for take-away kitchens.",
+    "price": null,
+    "image": null
+  }
+]

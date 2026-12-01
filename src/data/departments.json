@@ -1,0 +1,8 @@
+[
+  { "name": "Butchery", "text": "A-grade beef and lamb, some bought straight from local farmers, plus quality chicken.", "icon": "i-wors" },
+  { "name": "Bakery", "text": "Rolls, bread and cakes baked fresh in store. Wedding and birthday cakes to order.", "icon": "i-loaf" },
+  { "name": "Groceries", "text": "Daily household staples, plus our own cold meats.", "icon": "i-polony" },
+  { "name": "Fruit and veg", "text": "Fresh every day, from the market and local farmers.", "icon": "i-juice" },
+  { "name": "Liquor store", "text": "Wines, spirits, and beers and ciders kept cold.", "icon": "i-vinegar" },
+  { "name": "Take Away", "text": "Chicken, stew, fish, Russians, pap and salad, cooked fresh.", "icon": "i-russian", "link": "/take-away" }
+]

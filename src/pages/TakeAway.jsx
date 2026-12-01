@@ -1,0 +1,34 @@
+import { site } from '../lib/data.js';
+import { beat } from '../lib/motion.js';
+import { Seo } from '../lib/seo.jsx';
+import PageHead from '../components/PageHead.jsx';
+import Scene from '../components/Scene.jsx';
+import { WaButton } from '../components/Fab.jsx';
+
+export default function TakeAway() {
+  return (
+    <>
+      <Seo title="Take Away and Shisanyama" path="/take-away" description="Chicken, stew, fish, Russians, pap and salad, cooked fresh at the Meat Good Take Away in Ga-Rankuwa." />
+      <section className="band board">
+        <div className="wrap hero">
+          <div className="stack">
+            <PageHead eyebrow="Take Away and Shisanyama" title="Cooked fresh, served hot" lead="Rolls from our bakery, salads from our fruit shop, Russians from our factory." />
+            <div className="row wz" style={beat(1)}><WaButton text="Hi Meat Good, I'd like to order from the Take Away: ">Order ahead on WhatsApp</WaButton></div>
+          </div>
+          <div className="wz" style={beat(1)}><Scene icons={['i-russian', 'i-loaf', 'i-wors']} label="Russians, bread and wors on a butcher's block" /></div>
+        </div>
+      </section>
+      <section className="band">
+        <div className="wrap stack" style={{ maxWidth: 760, gap: 14 }}>
+          <h2>On the menu</h2>
+          <ul className="list">
+            {site.takeAwayMenu.map((m, i) => (
+              <li key={m} className="card wz line-item" style={beat(i)}><b>{m}</b><span className="muted">Price in store</span></li>
+            ))}
+          </ul>
+          <p className="note">Combos and Shisanyama times change: ask at the counter or on WhatsApp.</p>
+        </div>
+      </section>
+    </>
+  );
+}

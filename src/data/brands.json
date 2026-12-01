@@ -1,0 +1,88 @@
+[
+  {
+    "key": "meat",
+    "slug": "meat-good",
+    "name": "Meat Good",
+    "color": "#B3261E",
+    "soft": "#F4E1D9",
+    "icon": "i-russian",
+    "tag": "Family recipe",
+    "line": "Smoked in our own factory",
+    "short": "Russians, polony, viennas",
+    "sub": "Polony, Russians and viennas made in Ga-Rankuwa, from our factory to your table.",
+    "hero": null
+  },
+  {
+    "key": "cheese",
+    "slug": "mr-cheeze",
+    "name": "Mr Cheeze",
+    "color": "#9A6400",
+    "soft": "#F6E8C8",
+    "icon": "i-cheese",
+    "tag": "Mr Cheeze",
+    "line": "Cheddar slices for every sandwich",
+    "short": "Slices and spread",
+    "sub": "Processed cheddar slices in 24, 40 and 60 slice packs, plus cheese spread.",
+    "hero": {
+      "src": "cheddar-slices",
+      "w": [
+        480,
+        960
+      ],
+      "ratio": "5/4",
+      "alt": "Mr Cheeze processed cheddar slices next to a toasted sandwich"
+    },
+    "card": {
+      "src": "mr-cheeze-sign",
+      "w": [
+        480,
+        960
+      ],
+      "ratio": "3/2",
+      "alt": "The Mr Cheeze sign glowing in yellow neon"
+    }
+  },
+  {
+    "key": "juice",
+    "slug": "juiceland",
+    "name": "Juiceland",
+    "color": "#C2410C",
+    "soft": "#F8DFCB",
+    "icon": "i-juice",
+    "tag": "Juiceland",
+    "line": "Big 5L juice for the whole house",
+    "short": "5L juice, four flavours",
+    "sub": "Mango, Mango Orange, Guava and Tropical, all in 5L.",
+    "hero": null
+  },
+  {
+    "key": "sauce",
+    "slug": "master-sauce",
+    "name": "Master Sauce",
+    "color": "#2E6B34",
+    "soft": "#E3EBDD",
+    "icon": "i-sauce",
+    "tag": "Master Sauce",
+    "line": "Dip some more",
+    "short": "Sauces, vinegar, oil",
+    "sub": "Sauces from 700ml to 20L, plus white vinegar and Master Pan Oil.",
+    "hero": {
+      "src": "master-sauces-range",
+      "w": [
+        640,
+        1280
+      ],
+      "ratio": "16/9",
+      "alt": "Master Sauces BBQ, chilli and pink sauce bottles with chicken and chips"
+    },
+    "card": {
+      "src": "master-sauces-range",
+      "w": [
+        640,
+        1280
+      ],
+      "ratio": "16/9",
+      "alt": "Master Sauces BBQ, chilli and pink sauce bottles with chicken and chips"
+    }
+  }
+]

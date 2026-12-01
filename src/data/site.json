@@ -1,0 +1,19 @@
+{
+  "url": "https://www.meatgood.co.za",
+  "name": "Meat Good",
+  "legal": "Freezeland Foods trading as Meat Good",
+  "whatsapp": "",
+  "email": "info@meatgood.co.za",
+  "social": {
+    "facebook": "https://www.facebook.com/meatgoodcashncarry/",
+    "instagram": "https://www.instagram.com/explore/locations/246942965407616/meat-good-ga-rankuwa-z-15/",
+    "twitter": "https://twitter.com/_meatgood_"
+  },
+  "heroVideo": null,
+  "takeAwayMenu": ["Chicken", "Stew", "Fish", "Russians", "Pap", "Salad"],
+  "offers": [
+    { "title": "Pensioner Wednesdays", "text": "A weekly in-store offer for pensioners. Offer details to confirm with the store." },
+    { "title": "Stokvel packs", "text": "Group buying for stokvels. Pack options to confirm with the store." },
+    { "title": "Bonsella card", "text": "Our loyalty card: your shopping, your reward. How to join and earn to confirm with the store.", "image": { "src": "bonsella-card", "w": [512, 1024], "ratio": "1024/180", "alt": "Bonsella loyalty card: your shopping, your reward" } }
+  ]
+}

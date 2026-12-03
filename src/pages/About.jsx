@@ -12,16 +12,16 @@ export default function About() {
       <section className="band soft">
         <div className="wrap hero">
           <div className="stack">
-            <PageHead eyebrow="Our story" title="Family owned, over 30 years" lead="A family business making cold meats in our own factory and serving the Ga-Rankuwa community." />
-            <div className="row wz" style={beat(1)}><Link className="btn btn-o" to="/factory">How it's made</Link><Link className="btn btn-o" to="/franchise">Franchise</Link></div>
+            <PageHead eyebrow="Our story" title={<>Family owned, <em className="accent">over 30</em> years</>} lead="A family business making cold meats in our own factory and serving the Ga-Rankuwa community." />
+            <div className="row"><Link className="btn btn-o" to="/factory">How it's made</Link><Link className="btn btn-o" to="/franchise">Franchise</Link></div>
           </div>
-          <div className="wz" style={beat(1)}><Scene icons={['i-polony', 'i-ham', 'i-vienna']} /></div>
+          <div className="photo hero-photo" style={{ maxWidth: 520, width: "100%", justifySelf: "center" }}><Scene tall icons={['i-polony', 'i-ham', 'i-vienna']} /></div>
         </div>
       </section>
       <section className="band">
         <div className="wrap stack">
-          <h2>What we stand for</h2>
-          <div className="grid">{values.map((v, i) => <div key={v.title} className="card wz" style={beat(i)}><h3>{v.title}</h3><p className="muted">{v.text}</p></div>)}</div>
+          <h2>What we <em className="accent">stand</em> for</h2>
+          <div className="features">{values.map((v) => <div key={v.title} className="feature"><h3>{v.title}</h3><p className="muted">{v.text}</p></div>)}</div>
         </div>
       </section>
     </>

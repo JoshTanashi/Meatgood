@@ -7,8 +7,8 @@ import PageHead from '../components/PageHead.jsx';
 export default function Factory() {
   return (
     <>
-      <Seo title="How it's made" path="/factory" description="Eight steps from delivery to your table: how polony, Russians and viennas are made, smoked, dated and crated in the Meat Good factory." />
-      <section className="band soft"><div className="wrap"><PageHead eyebrow="The Meat Good factory" title="How it's made" lead="Eight steps from delivery to your table." /></div></section>
+      <Seo title={<>How it's <em className="accent">made</em></>} path="/factory" description="Eight steps from delivery to your table: how polony, Russians and viennas are made, smoked, dated and crated in the Meat Good factory." />
+      <section className="band soft"><div className="wrap"><PageHead eyebrow="The Meat Good factory" title={<>How it's <em className="accent">made</em></>} lead="Eight steps from delivery to your table." /></div></section>
       <section className="band">
         <div className="wrap stack">
           <ol className="steps">

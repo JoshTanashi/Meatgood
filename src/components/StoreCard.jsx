@@ -1,5 +1,4 @@
 import { useHours } from '../lib/cms.js';
-import { beat } from '../lib/motion.js';
 
 export const mapsUrl = (s) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.maps)}`;
 
@@ -9,12 +8,14 @@ export function useStoreHours(store) {
   return { rows: rows.length ? rows : store.hours, loading };
 }
 
-export default function StoreCard({ store, i = 0, h = 'h3' }) {
+export default function StoreCard({ store, h = 'h3' }) {
   const H = h;
   const { rows, loading } = useStoreHours(store);
   return (
-    <article className="card wz" style={{ ...beat(i), gap: 14 }}>
-      <H style={{ fontSize: 22 }}>{store.name}</H>
+    <article className="receipt">
+      <p className="eyebrow">{store.short}</p>
+      <H>{store.name}</H>
+      <hr className="rule" />
       <dl className="kv">
         <dt>Address</dt><dd>{store.street}, {store.locality}, {store.postcode}</dd>
         <dt>Phone</dt><dd><a href={`tel:${store.tel}`}>{store.phone}</a></dd>
@@ -30,6 +31,7 @@ export default function StoreCard({ store, i = 0, h = 'h3' }) {
         </dd>
         <dt>Inside</dt><dd>{store.inside}</dd>
       </dl>
+      <hr className="rule" />
       <div className="row">
         <a className="btn btn-k" href={mapsUrl(store)} target="_blank" rel="noopener">Directions</a>
         <a className="btn btn-o" href={`tel:${store.tel}`}>Call {store.phone}</a>

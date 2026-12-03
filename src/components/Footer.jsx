@@ -4,7 +4,8 @@ import { brands, site, stores } from '../lib/data.js';
 export default function Footer() {
   return (
     <footer className="band board site-footer">
-      <div className="wrap stack" style={{ gap: 28 }}>
+      <div className="wrap stack" style={{ gap: 36 }}>
+        <p className="footer-big">Good meat.<br />Good <em className="accent">people.</em></p>
         <div className="cols">
           <div className="stack-s">
             <img src="/images/logo.webp" width="208" height="139" alt="Meat Good, Freezeland Foods" loading="lazy" style={{ background: '#FBF6EE', borderRadius: 16, padding: 6, width: 120, height: 'auto' }} />

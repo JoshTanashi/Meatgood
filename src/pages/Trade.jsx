@@ -27,7 +27,7 @@ export default function Trade() {
     <>
       <Seo title="Bulk and trade orders" path="/trade" description="Bulk orders for take-aways, spazas and caterers: 5kg Russians and viennas, 3kg polony, 5L sauces and 20L pan oil. Build your list and send it on WhatsApp." />
       <section className="band soft">
-        <div className="wrap"><PageHead eyebrow="For take-aways, spazas and caterers" title="Build a bulk order" lead="Pick your products and pack sizes, then send the list to us on WhatsApp. We confirm prices and stock." /></div>
+        <div className="wrap"><PageHead eyebrow="For take-aways, spazas and caterers" title={<>Build a <em className="accent">bulk</em> order</>} lead="Pick your products and pack sizes, then send the list to us on WhatsApp. We confirm prices and stock." /></div>
       </section>
       <section className="band">
         <div className="wrap split">

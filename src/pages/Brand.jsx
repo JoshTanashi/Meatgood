@@ -1,12 +1,12 @@
 import { Link, useParams } from 'react-router';
 import { brandBySlug, products } from '../lib/data.js';
-import { beat } from '../lib/motion.js';
 import { Seo } from '../lib/seo.jsx';
 import PageHead from '../components/PageHead.jsx';
 import Scene from '../components/Scene.jsx';
 import Picture from '../components/Picture.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { WaButton } from '../components/Fab.jsx';
+import { Stamp } from '../components/Deco.jsx';
 import NotFound from './NotFound.jsx';
 
 export default function Brand() {
@@ -19,24 +19,27 @@ export default function Brand() {
       <section className="band soft">
         <div className="wrap hero">
           <div className="stack">
-            <span className="tag wz">{b.tag}</span>
-            <PageHead title={b.line} lead={b.sub} i={1} />
-            <div className="row wz" style={beat(2)}>
+            <span className="tag">{b.tag}</span>
+            <PageHead blob={false} title={b.line} lead={b.sub} />
+            <div className="row">
               <WaButton text={`Hi Meat Good, I would like to order ${b.name} products.`} />
               <Link className="btn btn-o" to={`/products?brand=${b.key}`}>See all {b.name}</Link>
             </div>
           </div>
-          <div className="wz" style={beat(1)}>
-            {b.hero
-              ? <div className="photo hero-photo"><Picture img={b.hero} eager /></div>
-              : <Scene icons={[b.icon, ps[1]?.icon || b.icon, b.icon]} label={`${b.name} products on a butcher's block`} />}
+          <div className="collage" style={{ aspectRatio: '1 / 1.05' }}>
+            <div className="c-arch" style={{ left: '8%', width: '74%', height: '92%' }}>
+              {b.hero
+                ? <Picture img={{ ...b.hero, ratio: 'auto' }} eager />
+                : <Scene plain tall icons={[b.icon, ps[1]?.icon || b.icon, b.icon]} label={`${b.name} products on a butcher's block`} />}
+            </div>
+            <Stamp text={`${b.name} · ${b.short} · `} center="★" />
           </div>
         </div>
       </section>
       <section className="band">
         <div className="wrap stack">
-          <h2 className="wz">The {b.name} range</h2>
-          <div className="grid">{ps.map((p, i) => <ProductCard key={p.id} p={p} i={i} />)}</div>
+          <h2>The <em className="accent">{b.name}</em> range</h2>
+          <div className="grid">{ps.map((p) => <ProductCard key={p.id} p={p} />)}</div>
         </div>
       </section>
       <section className="band board">

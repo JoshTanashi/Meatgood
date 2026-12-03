@@ -12,10 +12,10 @@ export default function TakeAway() {
       <section className="band board">
         <div className="wrap hero">
           <div className="stack">
-            <PageHead eyebrow="Take Away and Shisanyama" title="Cooked fresh, served hot" lead="Rolls from our bakery, salads from our fruit shop, Russians from our factory." />
-            <div className="row wz" style={beat(1)}><WaButton text="Hi Meat Good, I'd like to order from the Take Away: ">Order ahead on WhatsApp</WaButton></div>
+            <PageHead blob={false} eyebrow="Take Away and Shisanyama" title={<>Cooked fresh, served <em className="accent">hot</em></>} lead="Rolls from our bakery, salads from our fruit shop, Russians from our factory." />
+            <div className="row"><WaButton text="Hi Meat Good, I'd like to order from the Take Away: ">Order ahead on WhatsApp</WaButton></div>
           </div>
-          <div className="wz" style={beat(1)}><Scene icons={['i-russian', 'i-loaf', 'i-wors']} label="Russians, bread and wors on a butcher's block" /></div>
+          <div className="photo hero-photo" style={{ maxWidth: 520, width: "100%", justifySelf: "center" }}><Scene tall icons={['i-russian', 'i-loaf', 'i-wors']} label="Russians, bread and wors on a butcher's block" /></div>
         </div>
       </section>
       <section className="band">

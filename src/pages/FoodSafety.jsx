@@ -21,21 +21,21 @@ export default function FoodSafety() {
     <>
       <Seo title="Food safety" path="/food-safety" description="How Meat Good keeps polony, Russians, viennas and cheese safe: production date stamps, cold chain from factory to store, and tips for storing cold meats at home." />
       <section className="band board">
-        <div className="wrap"><PageHead eyebrow="Our promise" title="Dated, checked, safe" lead="If it's not good enough for us, then it's not good enough for our customers." /></div>
+        <div className="wrap"><PageHead blob={false} eyebrow="Our promise" title={<>Dated, checked, <em className="accent">safe</em></>} lead="If it's not good enough for us, then it's not good enough for our customers." /></div>
       </section>
       <section className="band">
         <div className="wrap stack">
           <h2>In our factory</h2>
-          <div className="split">
-            {POINTS.map(([t, x], i) => <div key={t} className="card wz" style={beat(i)}><h3>{t}</h3><p className="muted">{x}</p></div>)}
+          <div className="features">
+            {POINTS.map(([t, x], i) => <div key={t} className="feature"><h3>{t}</h3><p className="muted">{x}</p></div>)}
           </div>
         </div>
       </section>
       <section className="band soft">
         <div className="wrap stack">
           <h2>At home</h2>
-          <div className="grid fit">
-            {HOME.map(([t, x], i) => <div key={t} className="card wz" style={beat(i)}><h3>{t}</h3><p className="muted">{x}</p></div>)}
+          <div className="features">
+            {HOME.map(([t, x], i) => <div key={t} className="feature"><h3>{t}</h3><p className="muted">{x}</p></div>)}
           </div>
         </div>
       </section>

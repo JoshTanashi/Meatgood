@@ -18,13 +18,13 @@ npm run images       # rebuild WebP sets in public/images from the photos in ass
 | `src/data/*.json` | All content: products, brands, collections, recipes, departments, factory steps, values, stores, site settings |
 | `src/pages/` | One file per route (see the table in the handover) |
 | `src/components/` | Header (logo brand dropdown + mobile drawer), footer, WhatsApp button, cards, forms |
-| `src/styles/main.css` | Butcher's Block tokens, brand themes, waltz motion. Plain CSS, no UI kit |
+| `src/styles/main.css` | Tokens, brand themes, arched frames, stamps, price tags, receipts. Plain CSS, no UI kit |
 | `scripts/prerender.mjs` | Renders each route to `dist/<route>.html` with its own title, description, Open Graph tags and schema.org JSON-LD; writes `sitemap.xml`, `robots.txt`, `404.html` |
 | `supabase/migrations/001_cms.sql` | Tables, security rules and storage bucket for the staff admin |
 
 **Theming.** `data-brand` sits on `<html>` (not `<body>`), so a small inline script can apply the visitor's last brand before first paint with no colour flash. Brand and product pages carry their own brand. Colours wash over 0.8s.
 
-**Motion.** The 3/4 "waltz" (0.4s beat, 1.2s bar) is CSS only. On the very first page load the band above the fold shows straight away, which keeps the first paint fast on slow phones. The waltz plays on every in-app page change and on everything further down. `prefers-reduced-motion` turns all motion off.
+**Look and motion.** Warm cream paper with light grain, no full-width colour bands. Photos and scenes sit in arched windows with round stamps; collections are price tags, stores are receipts, and Fraunces italic is the accent type. Motion is deliberately minimal: no entrance or page animations, only short hover lifts, the brand colour change and drawer/popover fades. `prefers-reduced-motion` turns those off too.
 
 **First visit.** The "What would you like today?" chooser opens over the home page, which still paints at once and stays visible to search engines. `/welcome` is also a page of its own ("Start again" in the logo menu).
 
@@ -60,7 +60,7 @@ Import the repo in Vercel. `vercel.json` sets the build, clean URLs and cache he
 - Brand switching from the logo dropdown and the welcome chooser re-themes the whole site.
 - The bulk order survives a reload and opens `wa.me` with the order filled in.
 - Reduced motion: no running animations.
-- Lighthouse mobile (local, brotli like Vercel): performance 97–98, accessibility, best practices and SEO 100.
+- Lighthouse mobile (local, brotli like Vercel): performance 96–98, accessibility, best practices and SEO 100.
 - JS + CSS on first load: about 107 KB compressed (budget 300 KB). The admin and Supabase load only on `/admin`.
 
 ## Before launch (client)

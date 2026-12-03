@@ -8,12 +8,12 @@ import PageHead from '../components/PageHead.jsx';
 export default function Recipes() {
   return (
     <>
-      <Seo title="Recipes" path="/recipes" description="Simple meals built around Meat Good products: the proper kota, braai burgers, vienna toasties and pap with Russians." />
-      <section className="band soft"><div className="wrap"><PageHead eyebrow="Cook with Meat Good" title="Recipes" lead="Simple meals built around our products." /></div></section>
+      <Seo title={<>Cook it <em className="accent">our</em> way</>} path="/recipes" description="Simple meals built around Meat Good products: the proper kota, braai burgers, vienna toasties and pap with Russians." />
+      <section className="band soft"><div className="wrap"><PageHead eyebrow="Cook with Meat Good" title={<>Cook it <em className="accent">our</em> way</>} lead="Simple meals built around our products." /></div></section>
       <section className="band">
         <div className="wrap grid">
           {recipes.map((r, i) => (
-            <Link key={r.id} className="card wz" style={beat(i)} to={`/recipes/${r.id}`}>
+            <Link key={r.id} className="tile" to={`/recipes/${r.id}`}>
               <Art icon={r.icon} />
               <span className="note">{collectionByKey[r.collection].label} · {r.time}</span>
               <h2 style={{ fontSize: 22 }}>{r.title}</h2>

@@ -1,11 +1,10 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Route, Routes, useLocation } from 'react-router';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import Fab from './components/Fab.jsx';
 import Sprite from './components/Sprite.jsx';
 import { useRouteBrand } from './lib/brand.jsx';
-import { reducedMotion } from './lib/motion.js';
 import Welcome from './pages/Welcome.jsx';
 import Home from './pages/Home.jsx';
 import Brand from './pages/Brand.jsx';
@@ -27,31 +26,16 @@ import NotFound from './pages/NotFound.jsx';
 
 const Admin = lazy(() => import('./pages/Admin.jsx'));
 
-/** Page change: fade out 200ms, swap, fade in 350ms, scroll to top. */
-function usePageTransition() {
+/** Page change: swap straight away, back to the top, focus moves to the content. */
+function usePageChange() {
   const location = useLocation();
-  const [shown, setShown] = useState(location);
-  const [out, setOut] = useState(false);
+  const first = useRef(true);
   useEffect(() => {
-    if (location === shown) return;
-    const samePage = location.pathname === shown.pathname;
-    if (samePage || reducedMotion()) {
-      setShown(location);
-      if (!samePage) window.scrollTo(0, 0);
-      return;
-    }
-    document.documentElement.setAttribute('data-nav', '');
-    setOut(true);
-    const t = setTimeout(() => {
-      setShown(location);
-      setOut(false);
-      window.scrollTo(0, 0);
-      document.getElementById('main')?.focus({ preventScroll: true });
-    }, 200);
-    return () => clearTimeout(t);
-  }, [location]); // eslint-disable-line react-hooks/exhaustive-deps
-  // Same page (e.g. filter changes in the query): no fade, update straight away.
-  return { shown: location.pathname === shown.pathname ? location : shown, out };
+    if (first.current) { first.current = false; return; }
+    window.scrollTo(0, 0);
+    document.getElementById('main')?.focus({ preventScroll: true });
+  }, [location.pathname]);
+  return location;
 }
 
 /**
@@ -72,7 +56,7 @@ function useFirstVisit() {
 export default function App() {
   useRouteBrand();
   const [welcome, closeWelcome] = useFirstVisit();
-  const { shown, out } = usePageTransition();
+  const shown = usePageChange();
   const routes = (
     <Routes location={shown}>
       <Route path="/" element={<Home />} />
@@ -97,13 +81,13 @@ export default function App() {
     </Routes>
   );
   if (shown.pathname === '/welcome') {
-    return <><Sprite /><div className={`page${out ? ' out' : ''}`}>{routes}</div></>;
+    return <><Sprite /><div className="page">{routes}</div></>;
   }
   return (
     <>
       <Sprite />
       <Header />
-      <main id="main" tabIndex={-1} className={`page${out ? ' out' : ''}`} style={{ outline: 'none' }}>{routes}</main>
+      <main id="main" tabIndex={-1} className="page" style={{ outline: 'none' }}>{routes}</main>
       <Fab />
       <Footer />
       {welcome && <Welcome overlay onDone={closeWelcome} />}

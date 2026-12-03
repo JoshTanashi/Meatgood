@@ -18,10 +18,10 @@ export default function Recipe() {
         <div className="wrap hero">
           <div className="stack">
             <PageHead eyebrow={collectionByKey[r.collection].label} title={r.title} lead={r.summary} />
-            <p className="wz note" style={beat(1)}>Serves {r.serves} · {r.time}</p>
-            <Link className="btn btn-o wz" style={{ ...beat(1), justifySelf: 'start' }} to="/recipes">All recipes</Link>
+            <p className="note">Serves {r.serves} · {r.time}</p>
+            <Link className="btn btn-o" style={{ justifySelf: 'start' }} to="/recipes">All recipes</Link>
           </div>
-          <div className="wz" style={beat(1)}><Scene icons={icons.length ? icons : [r.icon]} label={`Ingredients for ${r.title}`} /></div>
+          <div className="photo hero-photo" style={{ maxWidth: 520, width: "100%", justifySelf: "center" }}><Scene tall icons={icons.length ? icons : [r.icon]} label={`Ingredients for ${r.title}`} /></div>
         </div>
       </section>
       <section className="band">

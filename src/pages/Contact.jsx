@@ -8,8 +8,8 @@ import { WaButton } from '../components/Fab.jsx';
 export default function Contact() {
   return (
     <>
-      <Seo title="Contact" path="/contact" description="Contact Meat Good: WhatsApp, phone numbers for Ga-Rankuwa and Cosmo City, and email." />
-      <section className="band soft"><div className="wrap"><PageHead eyebrow="Talk to us" title="Contact" lead="WhatsApp is the quickest way to reach us." /></div></section>
+      <Seo title={<>Talk to <em className="accent">us</em></>} path="/contact" description="Contact Meat Good: WhatsApp, phone numbers for Ga-Rankuwa and Cosmo City, and email." />
+      <section className="band soft"><div className="wrap"><PageHead eyebrow="Talk to us" title={<>Talk to <em className="accent">us</em></>} lead="WhatsApp is the quickest way to reach us." /></div></section>
       <section className="band">
         <div className="wrap split">
           <div className="card" style={{ gap: 16 }}>

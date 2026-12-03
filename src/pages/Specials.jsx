@@ -56,16 +56,16 @@ export default function Specials() {
       <Seo title="Weekly specials" path="/specials" description="This week's Meat Good specials flyer, Pensioner Wednesdays, stokvel packs and the Bonsella card. Get the flyer on WhatsApp." />
       <section className="band soft">
         <div className="wrap stack">
-          <PageHead eyebrow="Updated weekly" title="This week's specials" lead="A new flyer every week, in store, here and on WhatsApp." />
+          <PageHead eyebrow="Updated weekly" title={<>This week's <em className="accent">specials</em></>} lead="A new flyer every week, in store, here and on WhatsApp." />
           {loading ? <p className="muted">Loading this week's flyer…</p>
             : flyers.length ? <div className="split">{flyers.map((f) => <Flyer key={f.id} f={f} />)}</div>
             : <SampleFlyer />}
         </div>
       </section>
       <section className="band">
-        <div className="wrap grid fit">
+        <div className="wrap features">
           {site.offers.map((o, i) => (
-            <div key={o.title} className="card wz" style={beat(i)}>
+            <div key={o.title} className="feature">
               {o.image && <div className="photo" style={{ borderRadius: 14 }}><Picture img={o.image} sizes="(max-width: 520px) 92vw, 380px" /></div>}
               <h3>{o.title}</h3><p className="muted">{o.text}</p>
             </div>

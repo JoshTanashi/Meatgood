@@ -1,10 +1,13 @@
-import { beat } from '../lib/motion.js';
+import { Blob, Squiggle } from './Deco.jsx';
 
-export default function PageHead({ eyebrow, title, lead, i = 0, as: H = 'h1', children }) {
+/** Page opening: italic eyebrow, big title (may contain an <em className="accent">), soft brand blob behind. */
+export default function PageHead({ eyebrow, title, lead, as: H = 'h1', blob = true, children }) {
   return (
-    <div className="wz stack-s" style={{ ...beat(i), maxWidth: 780 }}>
+    <div className="page-head stack-s" style={{ maxWidth: 860, gap: 14 }}>
+      {blob && <Blob />}
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       <H>{title}</H>
+      <Squiggle />
       {lead && <p className="lead">{lead}</p>}
       {children}
     </div>

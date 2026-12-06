@@ -35,6 +35,16 @@ export default function Header() {
   const btn = useRef(); const popRef = useRef(); const menuBtn = useRef(); const closeBtn = useRef(); const drawerRef = useRef();
   const { pathname } = useLocation();
   const count = cartCount(useCart());
+  const home = pathname === '/';
+  const [solid, setSolid] = useState(false);
+  // Home: the nav floats over the hero and turns solid charcoal after 60px of scroll.
+  useEffect(() => {
+    if (!home) return undefined;
+    const on = () => setSolid(scrollY > 60);
+    on();
+    addEventListener('scroll', on, { passive: true });
+    return () => removeEventListener('scroll', on);
+  }, [home]);
 
   useEffect(() => { setPop(false); setDrawer(false); }, [pathname]);
   useDismiss(pop, (refocus) => { setPop(false); if (refocus) btn.current?.focus(); }, [btn, popRef]);
@@ -46,7 +56,7 @@ export default function Header() {
   useEffect(() => { if (pop) popRef.current?.querySelector('a')?.focus({ preventScroll: true }); }, [pop]);
 
   return (
-    <header className="site-header">
+    <header className={`site-header${home ? ' over' : ''}${home && (solid || pop) ? ' solid' : ''}`}>
       <a className="skip" href="#main">Skip to content</a>
       <div className="hd">
         <button ref={btn} className="logo-btn" aria-expanded={pop} aria-controls="brand-pop"

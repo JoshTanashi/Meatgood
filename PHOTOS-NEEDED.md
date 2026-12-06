@@ -33,3 +33,5 @@ Not used: `WhatsApp 5.jpeg` (Master Spread is not in the catalogue), and the thr
 **In store:** butchery, bakery, groceries, fruit and veg, liquor store, take away counter.
 **Factory:** one photo per step (8). The 2018 site has photo sets for these; see the research portfolio asset list.
 **Our story:** the family, the founding year, an old store photo if one exists.
+
+**Brand film (homepage):** the current film in `assets/film/` is AI-generated (Higgsfield) and stands in for real product. Before launch, the client should either sign it off or book a reshoot. A reshoot needs a square 1:1 locked-off shot on a black backdrop, with the same build order: toast, polony and Russian, cheese, sauce, top toast, splash. Drop the clips into `assets/film/clips/` and run `npm run film`.

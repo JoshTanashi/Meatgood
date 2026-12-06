@@ -1,9 +1,12 @@
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
+import Grill from './home/Grill.jsx';
 import { brands, site, stores } from '../lib/data.js';
 
 export default function Footer() {
+  const home = useLocation().pathname === '/';
   return (
-    <footer className="band board site-footer">
+    <footer className={`band board site-footer${home ? ' grill-foot' : ''}`}>
+      {home && <Grill />}
       <div className="wrap stack" style={{ gap: 36 }}>
         <p className="footer-big">Good meat.<br />Good <em className="accent">people.</em></p>
         <div className="cols">

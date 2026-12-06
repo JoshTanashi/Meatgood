@@ -9,6 +9,7 @@ npm run dev          # local dev server
 npm run build        # client build + server render of every route into dist/
 npm run serve        # serve dist/ like Vercel does (clean URLs, real 404, brotli)
 npm run images       # rebuild WebP sets in public/images from the photos in assets/
+npm run film         # rebuild the brand-film scroll frames in public/film from assets/film (needs ffmpeg)
 ```
 
 ## How it's put together
@@ -19,12 +20,24 @@ npm run images       # rebuild WebP sets in public/images from the photos in ass
 | `src/pages/` | One file per route (see the table in the handover) |
 | `src/components/` | Header (logo brand dropdown + mobile drawer), footer, WhatsApp button, cards, forms |
 | `src/styles/main.css` | Tokens, brand themes, arched frames, stamps, price tags, receipts. Plain CSS, no UI kit |
+| `src/components/home/` | Homepage pieces: `FilmCanvas` (scroll-scrubbed brand film), `Spacer` (cheese, juice, sauce edges), `Grill` (footer grill) |
 | `scripts/prerender.mjs` | Renders each route to `dist/<route>.html` with its own title, description, Open Graph tags and schema.org JSON-LD; writes `sitemap.xml`, `robots.txt`, `404.html` |
 | `supabase/migrations/001_cms.sql` | Tables, security rules and storage bucket for the staff admin |
 
 **Theming.** `data-brand` sits on `<html>` (not `<body>`), so a small inline script can apply the visitor's last brand before first paint with no colour flash. Brand and product pages carry their own brand. Colours wash over 0.8s.
 
 **Look and motion.** Warm cream paper with light grain, no full-width colour bands. Photos and scenes sit in arched windows with round stamps; collections are price tags, stores are receipts, and Fraunces italic is the accent type. Motion is deliberately minimal: no entrance or page animations, only short hover lifts, the brand colour change and drawer/popover fades. `prefers-reduced-motion` turns those off too.
+
+**Homepage (HOMEPAGE.md, v3).** The homepage is in a cinematic style of its own: a dark full-screen hero with the nav floating over it, a proof strip, then the **brand film**. A sticky canvas scrubs a 28s film of the meal being built (toast, polony and Russian, cheese, sauce, top toast, splash) as you scroll. The code moves the camera across the six keys in `FilmCanvas.jsx` (position, zoom, flip, and a colour field per brand), and each brand's text scrolls past on the opposite side.
+- Film time is remapped so each brand lands on a finished layer.
+- Frames are crossfaded, so a low frame rate still scrubs smoothly.
+- Phones get 141 frames at 540px (2.1 MB). Desktop gets 226 at 960px.
+- Preloading starts only after the page has loaded, coarse frames first.
+- With Save-Data on, phones get just the 7 keyframe stills.
+- With reduced motion on, the film follows the scroll directly, with no flip and no drawn animation.
+
+After the film come the client's spacers (cheese drip, juice wave, sauce splash), the three audience cards, the recipe collage and the red "Come Hungry" close. A burn gradient then leads into the grill footer, where the meats drop onto the grate as you scroll.
+The film sources are archived in `assets/film/` (see `SOURCE.md`). They are AI-generated stand-ins and need client sign-off or a reshoot before launch.
 
 **First visit.** The "What would you like today?" chooser opens over the home page, which still paints at once and stays visible to search engines. `/welcome` is also a page of its own ("Start again" in the logo menu).
 

@@ -30,6 +30,10 @@ const SETS = [
   ['ai/card-home.png', 'card-home', [480, 960]],
   ['ai/card-takeaway.png', 'card-takeaway', [480, 960]],
   ['ai/card-events.png', 'card-events', [480, 960]],
+  ['ai/hero-mobile.png', 'hero-mobile', [540, 752]],
+  ['ai/pick-meat.png', 'pick-meat', [360, 720]],
+  ['ai/pick-cheese.png', 'pick-cheese', [360, 720]],
+  ['ai/pick-sauce.png', 'pick-sauce', [360, 720]],
 ];
 
 await mkdir(OUT, { recursive: true });

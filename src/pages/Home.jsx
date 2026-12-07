@@ -99,10 +99,13 @@ export default function Home() {
       <Defs />
 
       <section className="hm-hero" aria-labelledby="hero-h">
-        <img className="hm-shot" src="/images/hero-board-1344.webp"
-          srcSet="/images/hero-board-960.webp 960w, /images/hero-board-1344.webp 1344w"
-          sizes="100vw" width="1344" height="752" fetchPriority="high" decoding="async"
-          alt="Smoked Russians and sliced French Polony on a wooden board over braai coals" />
+        <picture>
+          <source media="(max-width: 760px)" srcSet="/images/hero-mobile-540.webp 540w, /images/hero-mobile-752.webp 752w" sizes="100vw" width="752" height="1344" />
+          <img className="hm-shot" src="/images/hero-board-1344.webp"
+            srcSet="/images/hero-board-960.webp 960w, /images/hero-board-1344.webp 1344w"
+            sizes="62vw" width="1344" height="752" fetchPriority="high" decoding="async"
+            alt="Smoked Russians and sliced French Polony on a wooden board over braai coals" />
+        </picture>
         <div className="hc">
           <span className="lab" style={{ color: '#F0A39C' }}>Family owned · Over 30 years · Ga-Rankuwa</span>
           <h1 id="hero-h">Made in Our Factory. Priced for Our Community.</h1>

@@ -5,6 +5,9 @@ import { setBrand } from '../lib/brand.jsx';
 import { beat, reducedMotion } from '../lib/motion.js';
 import { Seo } from '../lib/seo.jsx';
 
+// Themed photo for each brand card. Juiceland is not offered here.
+const PICK = { meat: 1, cheese: 1, sauce: 1 };
+
 export default function Welcome({ overlay = false, onDone }) {
   const navigate = useNavigate();
   const [sel, setSel] = useState('meat');
@@ -36,7 +39,7 @@ export default function Welcome({ overlay = false, onDone }) {
   return (
     <div ref={box} className={`welcome${overlay ? ' overlay' : ''}${leaving ? ' leave' : ''}`}
       {...(overlay ? { role: 'dialog', 'aria-modal': true, 'aria-labelledby': 'welcome-h' } : {})}>
-      {!overlay && <Seo title="Welcome" path="/welcome" description="Meat Good, Mr Cheeze, Juiceland and Master Sauce: choose a brand to start." />}
+      {!overlay && <Seo title="Welcome" path="/welcome" description="Meat Good, Mr Cheeze and Master Sauce: choose a brand to start." />}
       <div className="wrap stack" style={{ maxWidth: 900, gap: 22, width: '100%' }}>
         <div className="row wz">
           <img src="/images/logo.webp" width="208" height="139" style={{ width: 96, height: 'auto' }} alt="Meat Good, Freezeland Foods" />
@@ -46,14 +49,13 @@ export default function Welcome({ overlay = false, onDone }) {
           <h1 id="welcome-h">What would you like today?</h1>
         </div>
         <div className="pick" role="group" aria-label="Choose a brand">
-          {brands.map((b, i) => (
-            <button key={b.key} type="button" className="wz" style={{ ...beat(i + 2), background: b.soft }}
+          {brands.filter((b) => PICK[b.key]).map((b, i) => (
+            <button key={b.key} type="button" className="wz" style={{ ...beat(i + 2), '--bc': b.color }}
               aria-pressed={sel === b.key} onClick={() => go(`/brands/${b.slug}`, b.key)}
               onPointerEnter={() => setSel(b.key)} onFocus={() => setSel(b.key)}>
-              <span className={`ic${sel === b.key ? ' lilt' : ''}`} style={{ background: b.color }}>
-                <svg width="42" height="30" viewBox="0 0 120 80" aria-hidden="true"><use href={`#${b.icon}`} /></svg>
-              </span>
-              <span><b>{b.name}</b>{b.short}</span>
+              <img src={`/images/pick-${b.key}-720.webp`} srcSet={`/images/pick-${b.key}-360.webp 360w, /images/pick-${b.key}-720.webp 720w`}
+                sizes="(max-width: 600px) 31vw, 280px" alt="" decoding="async" />
+              <span><b>{b.name}</b><small>{b.short}</small></span>
             </button>
           ))}
         </div>

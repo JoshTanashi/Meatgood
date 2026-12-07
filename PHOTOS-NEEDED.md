@@ -23,7 +23,9 @@ These are generated food photos with no labels, packaging, people or real places
 
 | Image | Used for |
 | --- | --- |
-| `hero-board` | Homepage hero |
+| `hero-board` | Homepage hero (desktop) |
+| `hero-mobile` | Homepage hero (phones, portrait) |
+| `pick-meat`, `pick-cheese`, `pick-sauce` | Brand cards on the welcome picker (Juiceland is not offered there) |
 | `meat-good-russians` | Meat Good brand hero |
 | `smokehouse`, `polony-slicing` | "From our factory" collage on Home |
 | `card-home`, `card-takeaway`, `card-events` | The three audience cards on Home |

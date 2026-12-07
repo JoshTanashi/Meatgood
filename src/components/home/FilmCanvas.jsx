@@ -4,16 +4,18 @@ import { useScrollProgress } from '../../lib/useScrollProgress.js';
 
 /*
  * The brand film: a locked-off square film of the meal being built, scrubbed by scroll.
- * The camera (position, zoom, flip and colour field) is done here, per HOMEPAGE.md section 2.
+ * The meal is pinned in place (no spin, no travel); the colour field behind it changes per brand.
  */
 export const KP = [0, 0.2, 0.4, 0.6, 0.8, 1];
+// The meal stays put (sticky, no spin, no travel); only the colour field changes per brand.
+const MEAL = { x: 0.7, y: 0.52, s: 1.35 };
 export const K = [
-  { x: 0.5, y: 0.56, s: 1, spin: 0, bg: [18, 14, 12] }, // intro
-  { x: 0.3, y: 0.6, s: 1.8, spin: 360, bg: [92, 22, 16] }, // Meat Good, deep red
-  { x: 0.7, y: 0.5, s: 2.1, spin: 720, bg: [110, 74, 14] }, // Mr Cheeze, gold
-  { x: 0.32, y: 0.52, s: 2, spin: 1080, bg: [26, 54, 30] }, // Master Sauce, dark green
-  { x: 0.68, y: 0.55, s: 1.35, spin: 1440, bg: [122, 48, 10] }, // Juiceland, burnt orange
-  { x: 0.5, y: 0.46, s: 1.3, spin: 1440, bg: [30, 16, 12] }, // finale, no spin
+  { ...MEAL, bg: [18, 14, 12] }, // intro
+  { ...MEAL, bg: [92, 22, 16] }, // Meat Good, deep red
+  { ...MEAL, bg: [110, 74, 14] }, // Mr Cheeze, gold
+  { ...MEAL, bg: [26, 54, 30] }, // Master Sauce, dark green
+  { ...MEAL, bg: [122, 48, 10] }, // Juiceland, burnt orange
+  { ...MEAL, bg: [30, 16, 12] }, // finale
 ];
 // Film time at each camera key, so every brand lands on a finished layer rather than mid-drop:
 // K2 polony settled, K3 cheese draped, K4 sauce on, K5 the splash at its peak (film README checkpoints).
@@ -39,7 +41,7 @@ function camera(p) {
   const t = smoother(clamp((p - KP[i]) / (KP[i + 1] - KP[i])));
   const a = K[i]; const b = K[i + 1];
   return {
-    x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), s: lerp(a.s, b.s, t), spin: lerp(a.spin, b.spin, t),
+    x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), s: lerp(a.s, b.s, t),
     bg: a.bg.map((v, j) => Math.round(lerp(v, b.bg[j], t))),
     juice: Math.max(0, 1 - Math.abs(p - KP[4]) / 0.12), // weight of the Juiceland extras
   };
@@ -143,7 +145,7 @@ export default function FilmCanvas({ zone }) {
       const c = camera(p); const mob = W < 700;
       ctx.globalAlpha = 1;
       ctx.fillStyle = `rgb(${c.bg})`; ctx.fillRect(0, 0, W, H);
-      const sx = W * (mob ? lerp(0.5, c.x, 0.35) : c.x);
+      const sx = W * (mob ? 0.5 : c.x);
       const sy = H * (mob ? 0.33 : c.y);
       const base = mob ? Math.min(W * 0.62, H * 0.36) * 1.15 : Math.min(W * 0.34, H * 0.5) * 1.3;
       const D = base * c.s;
@@ -172,9 +174,7 @@ export default function FilmCanvas({ zone }) {
           octx.globalCompositeOperation = 'source-over';
           lastKey = fr.key;
         }
-        const rad = reduced ? 0 : (c.spin * Math.PI) / 180;
-        const flip = Math.cos(rad); const tilt = (Math.sin(rad) * 4 * Math.PI) / 180;
-        ctx.save(); ctx.translate(sx, sy); ctx.rotate(tilt); ctx.scale(Math.max(0.04, Math.abs(flip)), 1);
+        ctx.save(); ctx.translate(sx, sy);
         ctx.drawImage(off, -D / 2, -D / 2, D, D);
         ctx.restore();
       }

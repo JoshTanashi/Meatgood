@@ -22,11 +22,11 @@ const Defs = () => (
 
 // The four brand chapters of the film zone. Text sits on the side opposite the meal.
 const CHAPTERS = [
-  { key: 'meat', id: 'meat-good', side: 'R', n: '01', label: 'Meat Good', em: 'Meat', rest: ' Good', col: '#F08A80',
+  { key: 'meat', id: 'meat-good', side: 'L', n: '01', label: 'Meat Good', em: 'Meat', rest: ' Good', col: '#F08A80',
     text: 'Our family-recipe French Polony, cut thick, with a smoked Russian sizzling on top. Made in our own factory in Ga-Rankuwa.' },
   { key: 'cheese', id: 'mr-cheeze', side: 'L', n: '02', label: 'Mr Cheeze', em: 'Mr', rest: ' Cheeze', col: '#F2C14E',
     text: 'Processed cheddar that drapes right over the edge. Slices in 24, 40 and 60 packs, plus cheese spread.' },
-  { key: 'sauce', id: 'master-sauce', side: 'R', n: '03', label: 'Master Sauce', em: 'Master', rest: ' Sauce', col: '#9FD6A4',
+  { key: 'sauce', id: 'master-sauce', side: 'L', n: '03', label: 'Master Sauce', em: 'Master', rest: ' Sauce', col: '#9FD6A4',
     text: 'Dip Some More, drizzled and dripping. Sauces from 700ml bottles to 20L for take-away kitchens.' },
   { key: 'juice', id: 'juiceland', side: 'L', n: '04', label: 'Juiceland', em: 'Juice', rest: 'land', col: '#FFC58A',
     text: 'A cold 5L pour to wash it all down. Mango, Mango Orange, Guava and Tropical.' },
@@ -46,8 +46,8 @@ function FilmZone() {
       <div className="filmwrap" aria-hidden="true">
         <div className="film"><FilmCanvas zone={zone} /><div className="vign" /></div>
       </div>
-      <section className="cp" data-a="C" style={{ minHeight: '110svh' }} aria-labelledby="film-h">
-        <div className="bt center-t">
+      <section className="cp" data-a="L" style={{ minHeight: '110svh' }} aria-labelledby="film-h">
+        <div className="bt">
           <span className="lab" style={{ color: '#F0A39C' }}>Four brands, one family</span>
           <h2 id="film-h" className="big">Four Brands.<br />One Proper Meal.</h2>
           <p>Keep scrolling. Every brand brings something to the plate.</p>
@@ -71,7 +71,7 @@ function FilmZone() {
           </div>
         </section>
       ))}
-      <section className="cp" data-a="F" style={{ minHeight: '110svh' }} aria-labelledby="finale-h">
+      <section className="cp" data-a="L" style={{ minHeight: '110svh' }} aria-labelledby="finale-h">
         <div className="bt">
           <h2 id="finale-h" className="big">That's a <em>Meat Good</em> Meal.</h2>
           <Link className="btn red" to="/specials">Get this week's specials</Link>

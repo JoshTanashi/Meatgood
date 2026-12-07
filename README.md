@@ -28,13 +28,13 @@ npm run film         # rebuild the brand-film scroll frames in public/film from 
 
 **Look and motion.** Warm cream paper with light grain, no full-width colour bands. Photos and scenes sit in arched windows with round stamps; collections are price tags, stores are receipts, and Fraunces italic is the accent type. Motion is deliberately minimal: no entrance or page animations, only short hover lifts, the brand colour change and drawer/popover fades. `prefers-reduced-motion` turns those off too.
 
-**Homepage (HOMEPAGE.md, v3).** The homepage is in a cinematic style of its own: a dark full-screen hero with the nav floating over it, a proof strip, then the **brand film**. A sticky canvas scrubs a 28s film of the meal being built (toast, polony and Russian, cheese, sauce, top toast, splash) as you scroll. The code moves the camera across the six keys in `FilmCanvas.jsx` (position, zoom, flip, and a colour field per brand), and each brand's text scrolls past on the opposite side.
+**Homepage (HOMEPAGE.md, v3).** The homepage is in a cinematic style of its own: a dark full-screen hero with the nav floating over it, a proof strip, then the **brand film**. A sticky canvas scrubs a 28s film of the meal being built (toast, polony and Russian, cheese, sauce, top toast, splash) as you scroll. The meal stays pinned in place, on the right on desktop and at the top on phones, with no spin and no travel. Only the colour field behind it changes per brand. Each brand's text scrolls past on the left.
 - Film time is remapped so each brand lands on a finished layer.
 - Frames are crossfaded, so a low frame rate still scrubs smoothly.
 - Phones get 141 frames at 540px (2.1 MB). Desktop gets 226 at 960px.
 - Preloading starts only after the page has loaded, coarse frames first.
 - With Save-Data on, phones get just the 7 keyframe stills.
-- With reduced motion on, the film follows the scroll directly, with no flip and no drawn animation.
+- With reduced motion on, the film follows the scroll directly, with no easing and no drawn animation.
 
 After the film come the client's spacers (cheese drip, juice wave, sauce splash), the three audience cards, the recipe collage and the red "Come Hungry" close. A burn gradient then leads into the grill footer, where the meats drop onto the grate as you scroll.
 The film sources are archived in `assets/film/` (see `SOURCE.md`). They are AI-generated stand-ins and need client sign-off or a reshoot before launch.

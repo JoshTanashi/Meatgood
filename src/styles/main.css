@@ -319,6 +319,13 @@ label { font-weight: 600; font-size: 14px; display: grid; gap: 6px; }
 /* welcome chooser */
 .welcome { min-height: 100vh; min-height: 100dvh; display: grid; align-items: center; padding: 28px var(--gutter); background: var(--grain), var(--bg); transition: opacity .3s ease; }
 .welcome.overlay { position: fixed; inset: 0; z-index: 40; overflow: auto; }
+/* Fire light: a warm ember glow in the bottom-right corner, flickering softly. */
+.welcome { position: relative; isolation: isolate; }
+.welcome::before, .welcome::after { content: ""; position: fixed; right: -18vmax; bottom: -18vmax; width: 70vmax; height: 70vmax; border-radius: 50%; pointer-events: none; z-index: -1; }
+.welcome::before { background: radial-gradient(closest-side, rgba(255,122,40,.34), rgba(232,72,24,.16) 45%, transparent 75%); animation: ember 5.5s ease-in-out infinite alternate; }
+.welcome::after { width: 42vmax; height: 42vmax; right: -10vmax; bottom: -10vmax; background: radial-gradient(closest-side, rgba(255,180,90,.32), transparent 70%); mix-blend-mode: multiply; animation: ember 3.2s ease-in-out infinite alternate-reverse; }
+@keyframes ember { 0% { opacity: .75; transform: scale(1); } 40% { opacity: 1; transform: scale(1.03); } 70% { opacity: .85; transform: scale(.99); } 100% { opacity: .95; transform: scale(1.02); } }
+@media (prefers-reduced-motion: reduce) { .welcome::before, .welcome::after { animation: none; } }
 .welcome.leave { opacity: 0; }
 .pick { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pick button {

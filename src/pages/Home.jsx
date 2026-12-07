@@ -4,6 +4,7 @@ import { products, stores } from '../lib/data.js';
 import { Seo } from '../lib/seo.jsx';
 import { storesLd } from '../lib/schema.js';
 import { useWa } from '../lib/useWhatsapp.js';
+import Picture from '../components/Picture.jsx';
 import FilmStage from '../components/home/FilmStage.jsx';
 import Spacer from '../components/home/Spacer.jsx';
 
@@ -81,11 +82,11 @@ function FilmZone() {
 
 const CARDS = [
   { h: 'For Home', p: 'Sandwiches, lunchboxes and suppers. Polony, viennas, cheese slices and sauces for the whole house.', cta: 'Shop the range', to: '/products?col=lunchbox',
-    art: <svg viewBox="0 0 400 300" role="img" aria-label="Family meal with polony sandwiches"><rect width="400" height="300" fill="#F2E8DA" /><ellipse cx="200" cy="200" rx="150" ry="50" fill="#fff" /><rect x="120" y="140" width="160" height="50" rx="10" fill="#E9C38A" /><rect x="120" y="128" width="160" height="16" rx="6" fill="#E59A8B" /><rect x="120" y="118" width="160" height="14" rx="6" fill="#F2C14E" /><rect x="120" y="96" width="160" height="26" rx="10" fill="#E9C38A" /></svg> },
+    img: { src: 'card-home', w: [480, 960], ratio: '4/5', alt: 'A lunchbox with a polony and cheese sandwich, viennas and apple' } },
   { h: 'For Take-Aways', p: '5kg Russians and viennas, 3kg polony, 5L sauces and 20L pan oil. Order in bulk on WhatsApp.', cta: 'Bulk order', to: '/trade',
-    art: <svg viewBox="0 0 400 300" role="img" aria-label="Take-away kota with chips, polony and a Russian"><rect width="400" height="300" fill="#2A1A12" /><rect x="110" y="110" width="180" height="140" rx="16" fill="#D9A25E" /><rect x="128" y="96" width="144" height="40" rx="10" fill="#F2D27E" /><path d="M128 120 C180 70 230 70 272 120" stroke="url(#mg-rus)" strokeWidth="22" strokeLinecap="round" fill="none" /><ellipse cx="200" cy="138" rx="70" ry="14" fill="#E59A8B" /></svg> },
+    img: { src: 'card-takeaway', w: [480, 960], ratio: '4/5', alt: 'A take-away prep counter stacked with Russians, viennas, polony and sauces' } },
   { h: 'For Stokvels and Events', p: 'Braai packs, wors and burger loaf for big groups. Ask the store about stokvel packs.', cta: 'Ask the store', wa: 'Hi Meat Good, I would like to ask about stokvel and event packs.',
-    art: <svg viewBox="0 0 400 300" role="img" aria-label="Braai for a stokvel or event"><rect width="400" height="300" fill="#1F1714" /><rect x="60" y="180" width="280" height="16" rx="8" fill="#555" /><g stroke="#777" strokeWidth="4"><path d="M80 180v-50M120 180v-50M160 180v-50M200 180v-50M240 180v-50M280 180v-50M320 180v-50" /></g><g stroke="#8E3420" strokeWidth="18" strokeLinecap="round"><path d="M90 150h80M190 150h80" /></g><g fill="#F26B1D" opacity=".7"><circle cx="120" cy="220" r="12" /><circle cx="200" cy="226" r="14" /><circle cx="280" cy="220" r="12" /></g></svg> },
+    img: { src: 'card-events', w: [480, 960], ratio: '4/5', alt: 'A big braai loaded with wors, Russians and patties for an event' } },
 ];
 
 export default function Home() {
@@ -98,10 +99,10 @@ export default function Home() {
       <Defs />
 
       <section className="hm-hero" aria-labelledby="hero-h">
-        <img className="hm-shot" src="/images/hero-meal-1280.webp"
-          srcSet="/images/hero-meal-720.webp 720w, /images/hero-meal-1280.webp 1280w"
-          sizes="(max-width: 760px) 100vw, 70vw" width="1280" height="1280" fetchPriority="high" decoding="async"
-          alt="Toasted bread with a thick slice of French Polony and a smoked Russian, steam rising" />
+        <img className="hm-shot" src="/images/hero-board-1344.webp"
+          srcSet="/images/hero-board-960.webp 960w, /images/hero-board-1344.webp 1344w"
+          sizes="100vw" width="1344" height="752" fetchPriority="high" decoding="async"
+          alt="Smoked Russians and sliced French Polony on a wooden board over braai coals" />
         <div className="hc">
           <span className="lab" style={{ color: '#F0A39C' }}>Family owned · Over 30 years · Ga-Rankuwa</span>
           <h1 id="hero-h">Made in Our Factory. Priced for Our Community.</h1>
@@ -135,12 +136,12 @@ export default function Home() {
           <div className="feed">
             {CARDS.map((c) => (
               <article key={c.h} className="fcard">
-                {c.art}
+                <Picture img={c.img} sizes="(max-width: 760px) 92vw, 400px" />
                 <div className="cb">
                   <h3>{c.h}</h3><p>{c.p}</p>
                   {c.to
-                    ? <Link className="btn red" to={c.to}>{c.cta}</Link>
-                    : <a className="btn red" href={wa(c.wa)} target="_blank" rel="noopener">{c.cta}</a>}
+                    ? <Link className="btn red arrow" to={c.to}>{c.cta}<i aria-hidden="true">→</i></Link>
+                    : <a className="btn red arrow" href={wa(c.wa)} target="_blank" rel="noopener">{c.cta}<i aria-hidden="true">→</i></a>}
                 </div>
               </article>
             ))}
@@ -156,8 +157,8 @@ export default function Home() {
             <p className="lead">Our French Polony is a family recipe, made to stay whole through every slice. Every batch is smoked in our ovens, cooled, and <Link to="/food-safety">stamped with its production date</Link> before it leaves our cold room.</p>
           </div>
           <div className="rcollage">
-            <svg viewBox="0 0 400 300" role="img" aria-label="Russians coming out of the smoker"><rect width="400" height="300" fill="#2A1A12" /><g filter="url(#mg-soft)" opacity=".5"><circle cx="300" cy="60" r="40" fill="#E58A4A" /></g><g stroke="#5A3A26" strokeWidth="6"><path d="M30 80h340M30 170h340" /></g><g stroke="#8E3420" strokeWidth="22" strokeLinecap="round"><path d="M60 80v70" /><path d="M110 80v76" /><path d="M160 80v70" /><path d="M210 80v76" /><path d="M260 80v70" /><path d="M310 80v76" /><path d="M60 170v70" /><path d="M110 170v76" /><path d="M160 170v70" /><path d="M210 170v76" /><path d="M260 170v70" /><path d="M310 170v76" /></g></svg>
-            <svg viewBox="0 0 400 300" role="img" aria-label="French Polony being sliced"><rect width="400" height="300" fill="#E9DCCB" /><rect x="0" y="190" width="400" height="110" fill="#8A5732" /><rect x="60" y="120" width="280" height="90" rx="45" fill="#B3352A" /><ellipse cx="300" cy="165" rx="26" ry="45" fill="url(#mg-slice)" /><ellipse cx="350" cy="200" rx="22" ry="42" fill="url(#mg-slice)" stroke="#A92F25" strokeWidth="4" transform="rotate(14 350 200)" /><path d="M318 40 L290 170" stroke="#C9CED2" strokeWidth="10" strokeLinecap="round" /><path d="M318 40 L340 20" stroke="#1F1A17" strokeWidth="16" strokeLinecap="round" /></svg>
+            <Picture img={{ src: 'smokehouse', w: [640, 1200], ratio: '4/3', alt: 'Smoked Russians hanging in a smokehouse' }} sizes="(max-width: 760px) 92vw, 600px" />
+            <Picture img={{ src: 'polony-slicing', w: [640, 1200], ratio: '4/3', alt: 'French Polony being sliced on a wooden board' }} sizes="(max-width: 760px) 92vw, 560px" />
             <div className="float">
               <span className="lab" style={{ color: 'var(--ac-text)' }}>From our factory</span>
               <h3>Our Recipe. Our Factory. Your Table.</h3>

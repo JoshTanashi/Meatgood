@@ -385,15 +385,15 @@ label { font-weight: 600; font-size: 14px; display: grid; gap: 6px; }
 
 /* Hero */
 .hm-hero { position: relative; min-height: 100svh; display: grid; align-items: end; color: #fff; overflow: hidden; background: #120E0C; }
-.hm-shot { position: absolute; top: 50%; right: -4%; height: min(118svh, 1100px); width: auto; aspect-ratio: 1; max-width: none; transform: translateY(-50%); object-fit: cover;
-  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent); mask-image: radial-gradient(closest-side, #000 62%, transparent); }
+.hm-shot { position: absolute; top: 0; right: 0; bottom: 0; left: auto; width: min(62%, 1400px); height: 100%; max-width: none; object-fit: cover; object-position: 75% 50%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%); }
 .hm-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,14,12,.85) 0%, rgba(18,14,12,.35) 45%, transparent 70%), linear-gradient(180deg, rgba(18,14,12,.5) 0%, transparent 25%, transparent 70%, #120E0C 100%); pointer-events: none; }
 .hm-hero .hc { position: relative; z-index: 1; padding: 120px var(--gutter) clamp(56px, 9vh, 110px); max-width: 1280px; margin: 0 auto; width: 100%; display: grid; gap: 18px; --halo: #120E0C; }
 .hm-hero h1 { font-size: clamp(42px, 6vw, 84px); max-width: 14ch; }
 .hm-hero p { font-size: clamp(17px, 1.6vw, 20px); max-width: 48ch; color: #EFE4D6; }
 .hm-hero .hc > * { text-shadow: 0 0 14px var(--halo), 0 0 6px var(--halo); }
 @media (max-width: 760px) {
-  .hm-shot { top: 56px; right: auto; left: 50%; height: auto; width: 128vw; transform: translateX(-50%); }
+  .hm-shot { top: 56px; left: 0; bottom: auto; width: 100%; height: 92vw; object-position: 78% 50%; -webkit-mask-image: none; mask-image: none; }
   .hm-hero::after { background: linear-gradient(180deg, rgba(18,14,12,.45) 0%, transparent 18%, transparent 40%, rgba(18,14,12,.92) 64%, #120E0C 100%); }
   .hm-hero .hc { padding-top: 62vw; }
 }
@@ -410,20 +410,14 @@ label { font-weight: 600; font-size: 14px; display: grid; gap: 6px; }
 .vz { position: relative; background: #120E0C; color: #F6EDE2; }
 .filmwrap { position: absolute; inset: 0; z-index: 0; }
 .film { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.film .field { position: absolute; inset: 0; background: rgb(18,14,12); transition: background-color .9s ease; }
-.film .field::after { content: ""; position: absolute; inset: 0; background: radial-gradient(45% 55% at 70% 52%, rgba(255,190,120,.22), transparent 70%); }
-.vz[data-step="1"] .field { background: rgb(92,22,16); }
-.vz[data-step="2"] .field { background: rgb(110,74,14); }
-.vz[data-step="3"] .field { background: rgb(26,54,30); }
-.vz[data-step="4"] .field { background: rgb(30,16,12); }
-/* The meal: pinned, feathered so the film's black backdrop melts into the colour field. */
+.film .field { position: absolute; inset: 0; background: rgb(5,7,9); }
+/* The meal: pinned, feathered so the film's black backdrop melts into the black field. */
 .film .meal { position: absolute; left: 70%; top: 52%; width: min(60vw, 88svh); height: auto; aspect-ratio: 1; max-width: none; transform: translate(-50%, -50%); object-fit: cover;
   -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent); mask-image: radial-gradient(closest-side, #000 60%, transparent); }
 .film video.meal { opacity: 0; transition: opacity .4s; }
 .film video.meal.ready { opacity: 1; }
 @media (max-width: 700px) {
   .film .meal { left: 50%; top: 33%; width: min(96vw, 56svh); }
-  .film .field::after { background: radial-gradient(60% 40% at 50% 33%, rgba(255,190,120,.22), transparent 70%); }
 }
 .vign { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 55%, transparent 55%, rgba(10,7,6,.7)); pointer-events: none; }
 .cp { position: relative; z-index: 2; min-height: 150svh; display: flex; align-items: center; padding: 90px var(--gutter); }
@@ -459,16 +453,22 @@ label { font-weight: 600; font-size: 14px; display: grid; gap: 6px; }
 .dark-band { background: var(--char2); color: #FBF6EE; }
 .dark-band .lead { color: #D9CBBB; }
 .feed { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: 44px; }
-.fcard { background: #2E2520; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
-.fcard svg { width: 100%; aspect-ratio: 4/3; display: block; }
-.fcard .cb { padding: 22px; display: grid; gap: 10px; flex: 1; align-content: start; }
-.fcard h3 { font-size: 26px; }
-.fcard p { color: #D9CBBB; font-size: 15px; }
-.fcard .btn { margin-top: 6px; justify-self: start; }
+.fcard { position: relative; border-radius: 26px; overflow: hidden; display: grid; align-content: end; min-height: 520px; background: #2E2520; isolation: isolate; box-shadow: 0 20px 40px -24px rgba(0,0,0,.7); }
+.fcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s var(--ease); }
+.fcard::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(18,14,12,0) 30%, rgba(18,14,12,.78) 62%, rgba(18,14,12,.96) 100%); }
+.fcard:hover img { transform: scale(1.04); }
+.fcard .cb { padding: 26px; display: grid; gap: 10px; }
+.fcard h3 { font-size: 28px; }
+.fcard p { color: #E6D9CA; font-size: 15px; }
+.fcard .btn { margin-top: 8px; justify-self: start; }
+.btn.arrow { gap: 12px; padding-right: 8px; }
+.btn.arrow i { font-style: normal; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: var(--red); font-size: 16px; transition: transform .25s var(--ease); }
+.btn.arrow:hover i { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .fcard img, .btn.arrow i { transition: none; } }
 
 /* The Recipe Speaks for Itself */
 .rcollage { position: relative; display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 14px; margin: 44px 0 38px; }
-.rcollage > svg { width: 100%; height: 100%; display: block; border-radius: 22px; aspect-ratio: 4/3; }
+.rcollage > svg, .rcollage > img { width: 100%; height: 100%; display: block; border-radius: 22px; aspect-ratio: 4/3; object-fit: cover; }
 .float { position: absolute; left: 50%; bottom: -38px; transform: translateX(-50%); background: var(--bg); border-radius: 22px; padding: 24px 30px; box-shadow: 0 24px 60px rgba(0,0,0,.2); text-align: center; display: grid; gap: 12px; justify-items: center; width: min(560px, 90%); }
 .float h3 { font-size: clamp(22px, 2.4vw, 28px); }
 @media (max-width: 700px) {

@@ -2,6 +2,7 @@
   {
     "key": "meat",
     "slug": "meat-good",
+    "hero": { "src": "meat-good-russians", "w": [480, 960], "ratio": "5/4", "alt": "Freshly smoked Russians on a cooling rack" },
     "name": "Meat Good",
     "color": "#B3261E",
     "soft": "#F4E1D9",
@@ -9,8 +10,7 @@
     "tag": "Family recipe",
     "line": "Smoked in our own factory",
     "short": "Russians, polony, viennas",
-    "sub": "Polony, Russians and viennas made in Ga-Rankuwa, from our factory to your table.",
-    "hero": null
+    "sub": "Polony, Russians and viennas made in Ga-Rankuwa, from our factory to your table."
   },
   {
     "key": "cheese",

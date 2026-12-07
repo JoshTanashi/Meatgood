@@ -2,7 +2,7 @@ import { site } from '../lib/data.js';
 import { beat } from '../lib/motion.js';
 import { Seo } from '../lib/seo.jsx';
 import PageHead from '../components/PageHead.jsx';
-import Scene from '../components/Scene.jsx';
+import Picture from '../components/Picture.jsx';
 import { WaButton } from '../components/Fab.jsx';
 
 export default function TakeAway() {
@@ -15,7 +15,7 @@ export default function TakeAway() {
             <PageHead blob={false} eyebrow="Take Away and Shisanyama" title={<>Cooked fresh, served <em className="accent">hot</em></>} lead="Rolls from our bakery, salads from our fruit shop, Russians from our factory." />
             <div className="row"><WaButton text="Hi Meat Good, I'd like to order from the Take Away: ">Order ahead on WhatsApp</WaButton></div>
           </div>
-          <div className="photo hero-photo" style={{ maxWidth: 520, width: "100%", justifySelf: "center" }}><Scene tall icons={['i-russian', 'i-loaf', 'i-wors']} label="Russians, bread and wors on a butcher's block" /></div>
+          <div className="photo hero-photo" style={{ maxWidth: 520, width: "100%", justifySelf: "center" }}><Picture img={{ src: 'takeaway', w: [480, 960], ratio: '3/4', alt: 'Chips and a Russian roll with sauce from the take-away counter' }} eager /></div>
         </div>
       </section>
       <section className="band">

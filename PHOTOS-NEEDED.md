@@ -17,6 +17,22 @@ To add a photo: put the original in `assets/`, add a line to `scripts/images.mjs
 Processed but not shown yet: `WhatsApp 1.jpeg` (Master Sauces banner) and `WhatsApp 2.jpeg` (5L sauce bottles). Their labels are too small to match each one to a product. Use them once the client confirms which sauces they show.
 Not used: `WhatsApp 5.jpeg` (Master Spread is not in the catalogue), and the three stock photos (macaroni, olive pizza, tomato soup), which are off-brand.
 
+## AI stand-ins (Higgsfield, December 2026)
+
+These are generated food photos with no labels, packaging, people or real places. Sources are in `assets/ai/`. Replace any of them with a real photo of the same name and run `npm run images`.
+
+| Image | Used for |
+| --- | --- |
+| `hero-board` | Homepage hero |
+| `meat-good-russians` | Meat Good brand hero |
+| `smokehouse`, `polony-slicing` | "From our factory" collage on Home |
+| `card-home`, `card-takeaway`, `card-events` | The three audience cards on Home |
+| `recipe-kota`, `recipe-braai-burgers`, `recipe-vienna-toastie`, `recipe-pap-russians` | Recipe pages and recipe list |
+| `platter` | Our story hero |
+| `takeaway` | Take Away hero |
+
+The smokehouse shot is illustrative only. Swap it for a real factory photo before launch.
+
 ## Still needed
 
 **Products: packshots on a plain background, square or 4:3, at least 1200px**

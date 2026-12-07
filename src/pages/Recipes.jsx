@@ -14,7 +14,7 @@ export default function Recipes() {
         <div className="wrap grid">
           {recipes.map((r, i) => (
             <Link key={r.id} className="tile" to={`/recipes/${r.id}`}>
-              <Art icon={r.icon} />
+              <Art icon={r.icon} product={r.image ? { image: { ...r.image, ratio: undefined } } : undefined} />
               <span className="note">{collectionByKey[r.collection].label} · {r.time}</span>
               <h2 style={{ fontSize: 22 }}>{r.title}</h2>
               <span className="muted small">{r.summary}</span>

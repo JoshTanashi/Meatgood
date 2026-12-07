@@ -20,7 +20,7 @@ const Defs = () => (
   </svg>
 );
 
-// The four brand chapters of the film zone. Text sits on the side opposite the meal.
+// The three brand chapters of the film zone. Text sits on the side opposite the meal.
 const CHAPTERS = [
   { key: 'meat', id: 'meat-good', side: 'L', n: '01', label: 'Meat Good', em: 'Meat', rest: ' Good', col: '#F08A80',
     text: 'Our family-recipe French Polony, cut thick, with a smoked Russian sizzling on top. Made in our own factory in Ga-Rankuwa.' },
@@ -46,8 +46,8 @@ function FilmZone() {
       </div>
       <section className="cp" data-a="L" data-step="0" style={{ minHeight: '110svh' }} aria-labelledby="film-h">
         <div className="bt">
-          <span className="lab" style={{ color: '#F0A39C' }}>Four brands, one family</span>
-          <h2 id="film-h" className="big">Four Brands.<br />One Proper Meal.</h2>
+          <span className="lab" style={{ color: '#F0A39C' }}>Three brands, one family</span>
+          <h2 id="film-h" className="big">Three Brands.<br />One Proper Meal.</h2>
           <p>Keep scrolling. Every brand brings something to the plate.</p>
         </div>
       </section>
@@ -80,7 +80,7 @@ function FilmZone() {
 }
 
 const CARDS = [
-  { h: 'For Home', p: 'Sandwiches, lunchboxes and suppers. Polony, viennas, cheese slices and 5L juice for the whole house.', cta: 'Shop the range', to: '/products?col=lunchbox',
+  { h: 'For Home', p: 'Sandwiches, lunchboxes and suppers. Polony, viennas, cheese slices and sauces for the whole house.', cta: 'Shop the range', to: '/products?col=lunchbox',
     art: <svg viewBox="0 0 400 300" role="img" aria-label="Family meal with polony sandwiches"><rect width="400" height="300" fill="#F2E8DA" /><ellipse cx="200" cy="200" rx="150" ry="50" fill="#fff" /><rect x="120" y="140" width="160" height="50" rx="10" fill="#E9C38A" /><rect x="120" y="128" width="160" height="16" rx="6" fill="#E59A8B" /><rect x="120" y="118" width="160" height="14" rx="6" fill="#F2C14E" /><rect x="120" y="96" width="160" height="26" rx="10" fill="#E9C38A" /></svg> },
   { h: 'For Take-Aways', p: '5kg Russians and viennas, 3kg polony, 5L sauces and 20L pan oil. Order in bulk on WhatsApp.', cta: 'Bulk order', to: '/trade',
     art: <svg viewBox="0 0 400 300" role="img" aria-label="Take-away kota with chips, polony and a Russian"><rect width="400" height="300" fill="#2A1A12" /><rect x="110" y="110" width="180" height="140" rx="16" fill="#D9A25E" /><rect x="128" y="96" width="144" height="40" rx="10" fill="#F2D27E" /><path d="M128 120 C180 70 230 70 272 120" stroke="url(#mg-rus)" strokeWidth="22" strokeLinecap="round" fill="none" /><ellipse cx="200" cy="138" rx="70" ry="14" fill="#E59A8B" /></svg> },
@@ -93,7 +93,7 @@ export default function Home() {
   return (
     <div className="home">
       <Seo path="/" image="/images/og-meal.jpg"
-        description="Polony, Russians and viennas made in our own Ga-Rankuwa factory, plus Mr Cheeze, Juiceland and Master Sauce. Family owned for over 30 years."
+        description="Polony, Russians and viennas made in our own Ga-Rankuwa factory, plus Mr Cheeze and Master Sauce. Family owned for over 30 years."
         jsonLd={storesLd()} />
       <Defs />
 
@@ -118,7 +118,7 @@ export default function Home() {
           <div className="stat"><b>30+</b><span>years making cold meats</span></div>
           <div className="stat"><b>4</b><span>house brands</span></div>
           <div className="stat"><b>2</b><span>stores</span></div>
-          <div className="pbrands"><span style={{ color: '#F08A80' }}>Meat Good</span><span>Mr Cheeze</span><span>Juiceland</span><span>Master Sauce</span></div>
+          <div className="pbrands"><span style={{ color: '#F08A80' }}>Meat Good</span><span>Mr Cheeze</span><span>Master Sauce</span></div>
         </div>
       </section>
 
@@ -148,7 +148,6 @@ export default function Home() {
         </div>
       </section>
 
-      <Spacer variant="juice" />
       <section className="hband" id="story" aria-labelledby="story-h">
         <div className="wrap">
           <div className="center-t">

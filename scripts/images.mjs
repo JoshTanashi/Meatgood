@@ -16,6 +16,17 @@ const SETS = [
   ['WhatsApp 1.jpeg', 'master-sauces-banner', [640, 1170]],
   ['BCO.5393fd9b-486f-4939-9733-4c3b13b83818.png', 'mr-cheeze-sign', [480, 960]],
   ['bonsella_card-1024x180.png', 'bonsella-card', [512, 1024]],
+  // AI-generated stand-ins (Higgsfield), unbranded food only. See PHOTOS-NEEDED.md.
+  ['ai/hero-board.png', 'hero-board', [960, 1920]],
+  ['ai/meat-good-russians.png', 'meat-good-russians', [480, 960]],
+  ['ai/smokehouse.png', 'smokehouse', [640, 1200]],
+  ['ai/polony-slicing.png', 'polony-slicing', [640, 1200]],
+  ['ai/recipe-kota.png', 'recipe-kota', [480, 960]],
+  ['ai/recipe-braai-burgers.png', 'recipe-braai-burgers', [480, 960]],
+  ['ai/recipe-vienna-toastie.png', 'recipe-vienna-toastie', [480, 960]],
+  ['ai/recipe-pap-russians.png', 'recipe-pap-russians', [480, 960]],
+  ['ai/platter.png', 'platter', [480, 960]],
+  ['ai/takeaway.png', 'takeaway', [480, 960]],
 ];
 
 await mkdir(OUT, { recursive: true });

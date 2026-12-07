@@ -9,7 +9,7 @@ npm run dev          # local dev server
 npm run build        # client build + server render of every route into dist/
 npm run serve        # serve dist/ like Vercel does (clean URLs, real 404, brotli)
 npm run images       # rebuild WebP sets in public/images from the photos in assets/
-npm run film         # rebuild the brand-film scroll frames in public/film from assets/film (needs ffmpeg)
+npm run film         # rebuild the brand-film videos and stills in public/film from assets/film (needs ffmpeg)
 ```
 
 ## How it's put together
@@ -20,7 +20,7 @@ npm run film         # rebuild the brand-film scroll frames in public/film from 
 | `src/pages/` | One file per route (see the table in the handover) |
 | `src/components/` | Header (logo brand dropdown + mobile drawer), footer, WhatsApp button, cards, forms |
 | `src/styles/main.css` | Tokens, brand themes, arched frames, stamps, price tags, receipts. Plain CSS, no UI kit |
-| `src/components/home/` | Homepage pieces: `FilmCanvas` (scroll-scrubbed brand film), `Spacer` (cheese, juice, sauce edges), `Grill` (footer grill) |
+| `src/components/home/` | Homepage pieces: `FilmStage` (stop-and-go brand film), `Spacer` (cheese, juice, sauce edges), `Grill` (footer grill) |
 | `scripts/prerender.mjs` | Renders each route to `dist/<route>.html` with its own title, description, Open Graph tags and schema.org JSON-LD; writes `sitemap.xml`, `robots.txt`, `404.html` |
 | `supabase/migrations/001_cms.sql` | Tables, security rules and storage bucket for the staff admin |
 
@@ -28,13 +28,12 @@ npm run film         # rebuild the brand-film scroll frames in public/film from 
 
 **Look and motion.** Warm cream paper with light grain, no full-width colour bands. Photos and scenes sit in arched windows with round stamps; collections are price tags, stores are receipts, and Fraunces italic is the accent type. Motion is deliberately minimal: no entrance or page animations, only short hover lifts, the brand colour change and drawer/popover fades. `prefers-reduced-motion` turns those off too.
 
-**Homepage (HOMEPAGE.md, v3).** The homepage is in a cinematic style of its own: a dark full-screen hero with the nav floating over it, a proof strip, then the **brand film**. A sticky canvas scrubs a 28s film of the meal being built (toast, polony and Russian, cheese, sauce, top toast, splash) as you scroll. The meal stays pinned in place, on the right on desktop and at the top on phones, with no spin and no travel. Only the colour field behind it changes per brand. Each brand's text scrolls past on the left.
-- Film time is remapped so each brand lands on a finished layer.
-- Frames are crossfaded, so a low frame rate still scrubs smoothly.
-- Phones get 141 frames at 540px (2.1 MB). Desktop gets 226 at 960px.
-- Preloading starts only after the page has loaded, coarse frames first.
-- With Save-Data on, phones get just the 7 keyframe stills.
-- With reduced motion on, the film follows the scroll directly, with no easing and no drawn animation.
+**Homepage (HOMEPAGE.md, v3).** The homepage is in a cinematic style of its own: a dark full-screen hero with the nav floating over it, a proof strip, then the **brand film**. The film is stop-and-go, not scroll-scrubbed. A sticky native video of the meal being built (toast, polony and Russian, cheese, sauce, top toast, splash) sits pinned in place, on the right on desktop and at the top on phones, with no spin and no travel. When a brand's section reaches mid-screen, the video plays that brand's part at normal speed and then holds on the finished layer. Scrolling back jumps straight to that brand's finished frame. The colour field behind the meal changes per brand, and each brand's text scrolls past on the left. Juiceland is not in the film.
+- Brand parts (seconds): Meat Good 0-5, Mr Cheeze 5-10, Master Sauce 10-15, finale 15-28. Keyframes are forced at each boundary so seeks are instant.
+- Phones get a 540px video (about 1 MB). Desktop gets 960px (about 3.5 MB). MP4 (H.264) is used, with WebM (VP9) as a fallback.
+- The video loads only after the page has loaded, once the film is within a screen.
+- With Save-Data on, still images are swapped in instead of the video.
+- With reduced motion on, each brand jumps to its finished frame with no playback.
 
 After the film come the client's spacers (cheese drip, juice wave, sauce splash), the three audience cards, the recipe collage and the red "Come Hungry" close. A burn gradient then leads into the grill footer, where the meats drop onto the grate as you scroll.
 The film sources are archived in `assets/film/` (see `SOURCE.md`). They are AI-generated stand-ins and need client sign-off or a reshoot before launch.

@@ -4,7 +4,7 @@ import { products, stores } from '../lib/data.js';
 import { Seo } from '../lib/seo.jsx';
 import { storesLd } from '../lib/schema.js';
 import { useWa } from '../lib/useWhatsapp.js';
-import FilmCanvas from '../components/home/FilmCanvas.jsx';
+import FilmStage from '../components/home/FilmStage.jsx';
 import Spacer from '../components/home/Spacer.jsx';
 
 const CALL = stores[0];
@@ -28,8 +28,6 @@ const CHAPTERS = [
     text: 'Processed cheddar that drapes right over the edge. Slices in 24, 40 and 60 packs, plus cheese spread.' },
   { key: 'sauce', id: 'master-sauce', side: 'L', n: '03', label: 'Master Sauce', em: 'Master', rest: ' Sauce', col: '#9FD6A4',
     text: 'Dip Some More, drizzled and dripping. Sauces from 700ml bottles to 20L for take-away kitchens.' },
-  { key: 'juice', id: 'juiceland', side: 'L', n: '04', label: 'Juiceland', em: 'Juice', rest: 'land', col: '#FFC58A',
-    text: 'A cold 5L pour to wash it all down. Mango, Mango Orange, Guava and Tropical.' },
 ];
 
 const realSizes = (p) => p.sizes.filter((s) => /\d/.test(s) && s.length < 12);
@@ -42,11 +40,11 @@ function FilmZone() {
   const zone = useRef(null);
   const wa = useWa();
   return (
-    <div className="vz" id="brands" ref={zone}>
+    <div className="vz" id="brands" ref={zone} data-step="0">
       <div className="filmwrap" aria-hidden="true">
-        <div className="film"><FilmCanvas zone={zone} /><div className="vign" /></div>
+        <div className="film"><div className="field" /><FilmStage zone={zone} /><div className="vign" /></div>
       </div>
-      <section className="cp" data-a="L" style={{ minHeight: '110svh' }} aria-labelledby="film-h">
+      <section className="cp" data-a="L" data-step="0" style={{ minHeight: '110svh' }} aria-labelledby="film-h">
         <div className="bt">
           <span className="lab" style={{ color: '#F0A39C' }}>Four brands, one family</span>
           <h2 id="film-h" className="big">Four Brands.<br />One Proper Meal.</h2>
@@ -54,7 +52,7 @@ function FilmZone() {
         </div>
       </section>
       {CHAPTERS.map((c, ci) => (
-        <section key={c.key} className="cp" id={c.id} data-a={c.side} aria-labelledby={`${c.id}-h`}>
+        <section key={c.key} className="cp" id={c.id} data-a={c.side} data-step={ci + 1} aria-labelledby={`${c.id}-h`}>
           <div className="bt">
             <span className="lab" style={{ color: c.col }}>{c.n} · {c.label}</span>
             <h2 id={`${c.id}-h`} className="big"><em>{c.em}</em>{c.rest}</h2>
@@ -71,7 +69,7 @@ function FilmZone() {
           </div>
         </section>
       ))}
-      <section className="cp" data-a="L" style={{ minHeight: '110svh' }} aria-labelledby="finale-h">
+      <section className="cp" data-a="L" data-step="4" style={{ minHeight: '130svh' }} aria-labelledby="finale-h">
         <div className="bt">
           <h2 id="finale-h" className="big">That's a <em>Meat Good</em> Meal.</h2>
           <Link className="btn red" to="/specials">Get this week's specials</Link>

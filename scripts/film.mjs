@@ -1,17 +1,18 @@
-// Brand film -> scroll frames, stills and hero image. Needs ffmpeg on PATH.
+// Brand film -> stop-and-go video (one MP4 per screen size), stills and hero image. Needs ffmpeg on PATH.
 // Run `npm run film` after replacing anything in assets/film/, then commit public/film and src/data/film.json.
 //
-// Budgets: the phone set must stay under 2.5 MB (HOMEPAGE.md section 5). The page crossfades
-// neighbouring frames, so a low frame rate still scrubs smoothly.
+// The homepage plays one brand's part of the film when you reach that brand, then holds.
+// Keyframes sit exactly on the clip boundaries so jumping to a brand is instant.
+// Budget: the phone video must stay under 2.5 MB (HOMEPAGE.md section 5).
 import { execFileSync } from 'node:child_process';
-import { mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import sharp from 'sharp';
 
 const SRC = 'assets/film';
 const OUT = 'public/film';
-const SETS = { desktop: { size: 960, fps: 8, q: 60 }, mobile: { size: 540, fps: 5, q: 52 } };
+const SETS = { desktop: { size: 960, crf: 28 }, mobile: { size: 540, crf: 29 } };
 const ff = (args) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...args], { stdio: 'inherit' });
 
 const tmp = join(tmpdir(), 'mg-film');
@@ -21,18 +22,24 @@ await writeFile(join(tmp, 'list.txt'), clips.map((c) => `file '${join(process.cw
 // Re-encode while joining so every clip shares one timing.
 ff(['-f', 'concat', '-safe', '0', '-i', join(tmp, 'list.txt'), '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-r', '24', join(tmp, 'film.mp4')]);
 
-const meta = {};
-for (const [name, { size, fps, q }] of Object.entries(SETS)) {
-  const dir = join(OUT, name);
-  await rm(dir, { recursive: true, force: true });
-  await mkdir(dir, { recursive: true });
-  ff(['-i', join(tmp, 'film.mp4'), '-vf', `hqdn3d=2:2:3:3,fps=${fps},scale=${size}:${size}:flags=lanczos`,
-    '-c:v', 'libwebp', '-quality', String(q), '-compression_level', '6', join(dir, 'f%03d.webp')]);
-  const files = await readdir(dir);
-  let bytes = 0;
-  for (const f of files) bytes += (await stat(join(dir, f))).size;
-  meta[name] = { count: files.length, size };
-  console.log(`${name}: ${files.length} frames, ${(bytes / 1048576).toFixed(2)} MB`);
+// Clip boundaries (seconds) become segment edges and forced keyframes.
+const probe = (f) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
+const bounds = [0];
+for (const c of clips) bounds.push(+(bounds.at(-1) + probe(join(SRC, 'clips', c))).toFixed(3));
+const meta = { clips: bounds };
+await mkdir(OUT, { recursive: true });
+for (const [name, { size, crf }] of Object.entries(SETS)) {
+  const file = join(OUT, `meal-${size}.mp4`);
+  ff(['-i', join(tmp, 'film.mp4'), '-vf', `scale=${size}:${size}:flags=lanczos`, '-an', '-c:v', 'libx264', '-profile:v', 'high',
+    '-pix_fmt', 'yuv420p', '-preset', 'slow', '-crf', String(crf), '-g', '48', '-force_key_frames', bounds.slice(0, -1).join(','),
+    '-movflags', '+faststart', file]);
+  // VP9 copy for browsers without H.264 (open-source Chromium builds); Safari uses the MP4.
+  const webm = join(OUT, `meal-${size}.webm`);
+  ff(['-i', join(tmp, 'film.mp4'), '-vf', `scale=${size}:${size}:flags=lanczos`, '-an', '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', String(crf + 12),
+    '-g', '48', '-force_key_frames', bounds.slice(0, -1).join(','), '-row-mt', '1', '-deadline', 'good', '-cpu-used', '2', webm]);
+  meta[name] = { mp4: `/film/meal-${size}.mp4`, webm: `/film/meal-${size}.webm`, size };
+  const mb = async (f) => ((await stat(f)).size / 1048576).toFixed(2);
+  console.log(`${name}: mp4 ${await mb(file)} MB, webm ${await mb(webm)} MB`);
 }
 
 // Keyframe stills: Save-Data fallback, posters and share image.

@@ -410,7 +410,21 @@ label { font-weight: 600; font-size: 14px; display: grid; gap: 6px; }
 .vz { position: relative; background: #120E0C; color: #F6EDE2; }
 .filmwrap { position: absolute; inset: 0; z-index: 0; }
 .film { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.film canvas { width: 100%; height: 100%; display: block; }
+.film .field { position: absolute; inset: 0; background: rgb(18,14,12); transition: background-color .9s ease; }
+.film .field::after { content: ""; position: absolute; inset: 0; background: radial-gradient(45% 55% at 70% 52%, rgba(255,190,120,.22), transparent 70%); }
+.vz[data-step="1"] .field { background: rgb(92,22,16); }
+.vz[data-step="2"] .field { background: rgb(110,74,14); }
+.vz[data-step="3"] .field { background: rgb(26,54,30); }
+.vz[data-step="4"] .field { background: rgb(30,16,12); }
+/* The meal: pinned, feathered so the film's black backdrop melts into the colour field. */
+.film .meal { position: absolute; left: 70%; top: 52%; width: min(60vw, 88svh); height: auto; aspect-ratio: 1; max-width: none; transform: translate(-50%, -50%); object-fit: cover;
+  -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent); mask-image: radial-gradient(closest-side, #000 60%, transparent); }
+.film video.meal { opacity: 0; transition: opacity .4s; }
+.film video.meal.ready { opacity: 1; }
+@media (max-width: 700px) {
+  .film .meal { left: 50%; top: 33%; width: min(96vw, 56svh); }
+  .film .field::after { background: radial-gradient(60% 40% at 50% 33%, rgba(255,190,120,.22), transparent 70%); }
+}
 .vign { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 55%, transparent 55%, rgba(10,7,6,.7)); pointer-events: none; }
 .cp { position: relative; z-index: 2; min-height: 150svh; display: flex; align-items: center; padding: 90px var(--gutter); }
 .cp[data-a=L] { justify-content: flex-start; }

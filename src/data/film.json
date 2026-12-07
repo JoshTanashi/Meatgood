@@ -1,10 +1,21 @@
 {
+  "clips": [
+    0,
+    5.042,
+    10.084,
+    15.126,
+    20.168,
+    24.21,
+    28.252
+  ],
   "desktop": {
-    "count": 226,
+    "mp4": "/film/meal-960.mp4",
+    "webm": "/film/meal-960.webm",
     "size": 960
   },
   "mobile": {
-    "count": 141,
+    "mp4": "/film/meal-540.mp4",
+    "webm": "/film/meal-540.webm",
     "size": 540
   },
   "stills": 7
